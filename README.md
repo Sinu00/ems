@@ -4,7 +4,7 @@ A full-stack education management system for a school or college. Admins manage 
 
 The backend is a **Node.js + Express + TypeScript REST API** on **PostgreSQL** (via Prisma). The frontend is a **React + shadcn/ui** single-page app.
 
-> Status: 📝 Requirements and design spec. Code not written yet.
+> Status: backend (server/) built and tested. Frontend (client/) not started yet. See NOTES.md for build decisions and ASP.NET equivalents.
 
 ---
 
@@ -492,7 +492,7 @@ npm run dev
 | Variable | Example | Purpose |
 |---|---|---|
 | `PORT` | `4000` | API port |
-| `DATABASE_URL` | `postgresql://ems:ems@localhost:5432/ems` | PostgreSQL connection |
+| `DATABASE_URL` | `postgresql://ems:ems@localhost:5433/ems` (Docker maps Postgres to 5433) | PostgreSQL connection |
 | `JWT_ACCESS_SECRET` | *(random string)* | Signs access tokens |
 | `JWT_REFRESH_SECRET` | *(random string)* | Signs refresh tokens |
 | `CLIENT_URL` | `http://localhost:5173` | Allowed CORS origin |
