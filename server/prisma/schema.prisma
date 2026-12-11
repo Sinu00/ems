@@ -1,0 +1,116 @@
+// Database models. This file is the single source of truth for the schema:
+// `prisma migrate dev` turns changes here into SQL migrations (like EF Core migrations).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  TEACHER
+  STUDENT
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+}
+
+// A login. Every student and teacher has exactly one User; admins have only a User.
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Role
+  createdAt    DateTime @default(now())
+
+  student Student?
+  teacher Teacher?
+}
+
+model Student {
+  id           String    @id @default(uuid()) @db.Uuid
+  userId       String    @unique @db.Uuid
+  rollNumber   String    @unique
+  dateOfBirth  DateTime? @db.Date
+  phone        String?
+  guardianName String?
+  yearOfStudy  Int       @default(1)
+
+  // Deleting the User deletes the Student profile.
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  enrollments Enrollment[]
+}
+
+model Teacher {
+  id         String  @id @default(uuid()) @db.Uuid
+  userId     String  @unique @db.Uuid
+  employeeId String  @unique
+  department String
+  phone      String?
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courses Course[]
+}
+
+model Course {
+  id          String   @id @default(uuid()) @db.Uuid
+  code        String   @unique
+  title       String
+  description String?
+  credits     Int
+  teacherId   String?  @db.Uuid
+  createdAt   DateTime @default(now())
+
+  // Deleting a teacher leaves the course without a teacher.
+  teacher     Teacher?     @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+  enrollments Enrollment[]
+}
+
+model Enrollment {
+  id         String   @id @default(uuid()) @db.Uuid
+  studentId  String   @db.Uuid
+  courseId   String   @db.Uuid
+  enrolledAt DateTime @default(now())
+
+  student    Student      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  course     Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  attendance Attendance[]
+  grades     Grade[]
+
+  // A student can't be enrolled in the same course twice.
+  @@unique([studentId, courseId])
+}
+
+model Attendance {
+  id           String           @id @default(uuid()) @db.Uuid
+  enrollmentId String           @db.Uuid
+  date         DateTime         @db.Date
+  status       AttendanceStatus
+
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+
+  // One record per student per day.
+  @@unique([enrollmentId, date])
+  @@index([date])
+}
+
+model Grade {
+  id           String  @id @default(uuid()) @db.Uuid
+  enrollmentId String  @db.Uuid
+  assessment   String
+  score        Decimal @db.Decimal(6, 2)
+  maxScore     Decimal @db.Decimal(6, 2)
+
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+
+  // One score per assessment per student.
+  @@unique([enrollmentId, assessment])
+}

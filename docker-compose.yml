@@ -1,0 +1,22 @@
+# PostgreSQL for local development.
+# Host port is 5433 (not 5432) so it does not clash with a Postgres already installed on the machine.
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: ems-postgres
+    environment:
+      POSTGRES_USER: ems
+      POSTGRES_PASSWORD: ems
+      POSTGRES_DB: ems
+    ports:
+      - "5433:5432"
+    volumes:
+      - ems-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ems -d ems"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  ems-pgdata:
