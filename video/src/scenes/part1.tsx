@@ -22,27 +22,14 @@ import {
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
-// 1. Title
+// 1. Title. Fully visible on frame 0 (it is the poster image); only the screenshot and caption animate in.
 export const S01: React.FC<SceneProps> = ({ dur }) => {
-  const frame = useCurrentFrame();
-  const full = 'Education Management System';
-  const chars = Math.round(interpolate(frame, [16, 54], [0, full.length], clamp));
-  const caretOn = Math.floor(frame / 15) % 2 === 0 || chars < full.length;
   return (
     <Fill>
       <Abs x={PAD_X} y={300} w={900}>
-        <Reveal at={0} y={10}>
-          <div style={{ fontFamily: font.malayalam, fontSize: 40, fontWeight: 500, color: color.accent }}>ഇതാണ് EMS</div>
-        </Reveal>
-        <Reveal at={4}>
-          <div style={{ fontFamily: font.sans, fontSize: 230, fontWeight: 700, letterSpacing: '-0.05em', color: color.text, lineHeight: 1.05 }}>
-            EMS
-          </div>
-        </Reveal>
-        <div style={{ fontFamily: font.sans, fontSize: 52, fontWeight: 450, color: color.muted, height: 70, marginTop: 6 }}>
-          {full.slice(0, chars)}
-          <span style={{ color: color.accent, opacity: caretOn ? 1 : 0 }}>|</span>
-        </div>
+        <div style={{ fontFamily: font.malayalam, fontSize: 40, fontWeight: 500, color: color.accent }}>ഇതാണ് EMS</div>
+        <div style={{ fontFamily: font.sans, fontSize: 230, fontWeight: 700, letterSpacing: '-0.05em', color: color.text, lineHeight: 1.05 }}>EMS</div>
+        <div style={{ fontFamily: font.sans, fontSize: 52, fontWeight: 450, color: color.muted, height: 70, marginTop: 6 }}>Education Management System</div>
         <Reveal at={at(dur, 0.55)}>
           <div style={{ fontFamily: font.sans, fontSize: 30, color: color.faint, marginTop: 40 }}>How it is built, scene by scene</div>
         </Reveal>

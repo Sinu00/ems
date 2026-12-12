@@ -17,10 +17,11 @@ const SCENE_COMPONENTS: Record<number, React.FC<SceneProps>> = {
 };
 
 // Fades a scene in at its start and out just before the next scene starts.
-const SceneShell: React.FC<{ slot: number; children: React.ReactNode }> = ({ slot, children }) => {
+// The first scene does not fade in, so frame 0 (the poster image) is the title card.
+const SceneShell: React.FC<{ slot: number; fadeIn: boolean; children: React.ReactNode }> = ({ slot, fadeIn, children }) => {
   const frame = useCurrentFrame();
   const opacity = Math.min(
-    interpolate(frame, [0, 8], [0, 1], { extrapolateRight: 'clamp' }),
+    fadeIn ? interpolate(frame, [0, 8], [0, 1], { extrapolateRight: 'clamp' }) : 1,
     interpolate(frame, [slot - 7, slot], [1, 0], { extrapolateLeft: 'clamp' }),
   );
   return <AbsoluteFill style={{ opacity }}>{children}</AbsoluteFill>;
@@ -79,7 +80,7 @@ export const Explainer: React.FC = () => {
         // Starts exactly at the narration's first frame; stays on screen until the next scene starts.
         return (
           <Sequence key={s.id} name={`Scene ${s.id}`} from={s.from} durationInFrames={s.slotFrames}>
-            <SceneShell slot={s.slotFrames}>
+            <SceneShell slot={s.slotFrames} fadeIn={s.id !== 1}>
               <Scene dur={s.durationInFrames} />
             </SceneShell>
           </Sequence>

@@ -1,8 +1,8 @@
 // Scenes 10-19: API layering, request pipeline, errors, endpoints, auth and roles.
 import React from 'react';
-import { interpolate, useCurrentFrame } from 'remotion';
+import { Easing, interpolate, useCurrentFrame } from 'remotion';
 import { color, font, PAD_X } from '../theme';
-import { Abs, at, Box, BoxText, Chip, Code, Counter, Fill, Header, Label, Packet, progress, Reveal, type SceneProps, Wire } from '../components';
+import { Abs, at, Box, BoxText, Chip, Code, Counter, Fill, Header, Label, Packet, pointAlong, progress, Reveal, type SceneProps, Wire } from '../components';
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
@@ -124,53 +124,65 @@ export const S12: React.FC<SceneProps> = ({ dur }) => {
   const frame = useCurrentFrame();
   const r1 = ROW1.map((name, i) => ({ name, x: 140 + i * 342, y: 380, w: 270, t: at(dur, 0.06 + i * 0.075) }));
   const r2 = ROW2.map((name, i) => ({ name, x: 140 + i * 433, y: 650, w: 340, t: at(dur, 0.56 + i * 0.1) }));
-  const stops = [...r1, ...r2].map((s) => ({ x: s.x + s.w / 2, y: s.y + 48, t: s.t }));
-  // Dot position: piecewise between stops by time.
-  let dot: { x: number; y: number } | null = null;
-  if (frame >= stops[0].t - 6 && frame <= stops[stops.length - 1].t + 12) {
-    const i = stops.findIndex((s) => s.t > frame);
-    if (i === -1) dot = stops[stops.length - 1];
-    else if (i === 0) dot = stops[0];
-    else {
-      const a = stops[i - 1];
-      const b = stops[i];
-      const k = interpolate(frame, [a.t, b.t], [0, 1], clamp);
-      if (i === r1.length) {
-        // turning the corner from row 1 to row 2
-        const corner = [
-          [a.x, a.y],
-          [a.x, 564],
-          [b.x, 564],
-          [b.x, b.y],
-        ] as const;
-        const seg = k < 0.2 ? 0 : k < 0.8 ? 1 : 2;
-        const local = seg === 0 ? k / 0.2 : seg === 1 ? (k - 0.2) / 0.6 : (k - 0.8) / 0.2;
-        dot = { x: corner[seg][0] + (corner[seg + 1][0] - corner[seg][0]) * local, y: corner[seg][1] + (corner[seg + 1][1] - corner[seg][1]) * local };
-      } else dot = { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
+  const stages = [...r1, ...r2];
+  const ROW1_Y = r1[0].y + 48; // arrow line = vertical centre of row 1 boxes (428)
+  const ROW2_Y = r2[0].y + 48; // (698)
+  type P = [number, number];
+  // wires[i] is the arrow from stages[i] to stages[i + 1]. The dot travels along exactly these paths.
+  const wires: Array<{ points: P[]; len: number }> = [
+    ...r1.slice(0, -1).map((s, i) => ({ points: [[s.x + s.w, ROW1_Y], [r1[i + 1].x, ROW1_Y]] as P[], len: 8 })),
+    {
+      points: [
+        [r1[4].x + r1[4].w / 2, r1[4].y + 96],
+        [r1[4].x + r1[4].w / 2, 564],
+        [r2[0].x + r2[0].w / 2, 564],
+        [r2[0].x + r2[0].w / 2, r2[0].y],
+      ] as P[],
+      len: 16,
+    },
+    ...r2.slice(0, -1).map((s, i) => ({ points: [[s.x + s.w, ROW2_Y], [r2[i + 1].x, ROW2_Y]] as P[], len: 8 })),
+  ];
+  // Each arrow draws as soon as the stage before it lights up; the next box draws with it.
+  // The dot then runs along the arrow and reaches the next box exactly when that box lights up.
+  // Between arrows it is "inside" a box, so it is not drawn.
+  let dot: P | null = null;
+  wires.forEach((w, i) => {
+    const start = stages[i].t + w.len;
+    const end = stages[i + 1].t;
+    if (frame >= start && frame <= end) {
+      dot = pointAlong(w.points, interpolate(frame, [start, end], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) }));
     }
-  }
+  });
+  const shownDot = dot as P | null;
   return (
     <Fill>
       <Header kicker="ഒരു request-ന്റെ യാത്ര" title="What a request passes through" />
       <Reveal at={0} style={{ position: 'absolute', left: 140, top: 330 }}>
         <Label size={24}>app.ts · every request</Label>
       </Reveal>
-      <Reveal at={at(dur, 0.5)} style={{ position: 'absolute', left: 360, top: 598 }}>
+      <Reveal at={r1[4].t} style={{ position: 'absolute', left: 360, top: 598 }}>
         <Label size={24}>route · per endpoint</Label>
       </Reveal>
-      {[...r1, ...r2].map((s) => (
-        <Box key={s.name} x={s.x} y={s.y} w={s.w} h={96} at={s.t - 10} tone={frame >= s.t ? 'accent' : 'default'} style={{ alignItems: 'center', padding: 0 }}>
+      {stages.map((s, i) => (
+        <Box
+          key={s.name}
+          x={s.x}
+          y={s.y}
+          w={s.w}
+          h={96}
+          at={i === 0 ? s.t - 10 : stages[i - 1].t}
+          tone={frame >= s.t ? 'accent' : 'default'}
+          style={{ alignItems: 'center', padding: 0 }}
+        >
           <span style={{ fontFamily: font.mono, fontSize: 26, color: frame >= s.t ? color.text : color.muted }}>{s.name}</span>
         </Box>
       ))}
-      {r1.slice(0, -1).map((s, i) => (
-        <Wire key={s.name} points={[[s.x + s.w, 428], [r1[i + 1].x, 428]]} at={r1[i + 1].t - 10} len={10} />
+      {wires.map((w, i) => (
+        <Wire key={i} points={w.points} at={stages[i].t} len={w.len} />
       ))}
-      <Wire points={[[r1[4].x + 135, 476], [r1[4].x + 135, 564], [r2[0].x + 170, 564], [r2[0].x + 170, 650]]} at={at(dur, 0.44)} len={18} />
-      {r2.slice(0, -1).map((s, i) => (
-        <Wire key={s.name} points={[[s.x + s.w, 698], [r2[i + 1].x, 698]]} at={r2[i + 1].t - 10} len={10} />
-      ))}
-      {dot ? <div style={{ position: 'absolute', left: dot.x - 10, top: dot.y + 30, width: 20, height: 20, borderRadius: 20, background: color.accent }} /> : null}
+      {shownDot ? (
+        <div style={{ position: 'absolute', left: shownDot[0] - 10, top: shownDot[1] - 10, width: 20, height: 20, borderRadius: 20, background: color.accent }} />
+      ) : null}
       <Reveal at={at(dur, 0.9)} style={{ position: 'absolute', left: 140, top: 830 }}>
         <Label size={26}>Any step can stop the request. Only a clean request reaches the controller.</Label>
       </Reveal>
@@ -332,13 +344,14 @@ export const S16: React.FC<SceneProps> = ({ dur }) => {
         at={0}
         size={26}
         title="login response header"
-        lineAt={[t(0.04), t(0.18), t(0.26), t(0.32), t(0.12)]}
+        // Strictly top to bottom, in the order the narration says them: 7 days, then httpOnly.
+        lineAt={[t(0.04), t(0.12), t(0.2), t(0.27), t(0.33)]}
         lines={[
           ['Set-Cookie: ', ['refreshToken', 'accent'], '=eyJhbGciOiJIUzI1NiIs…'],
+          ['  Max-Age=604800', ['   7 days', 'muted']],
           ['  ', ['HttpOnly', 'accent']],
           '  SameSite=Lax',
           '  Path=/api/auth',
-          ['  Max-Age=604800', ['   7 days', 'muted']],
         ]}
       />
       <Code
