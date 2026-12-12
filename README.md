@@ -4,7 +4,7 @@ A full-stack education management system for a school or college. Admins manage 
 
 The backend is a **Node.js + Express + TypeScript REST API** on **PostgreSQL** (via Prisma). The frontend is a **React + shadcn/ui** single-page app.
 
-> Status: backend (server/) built and tested. Frontend (client/) not started yet. See NOTES.md for build decisions and ASP.NET equivalents.
+> Status: API and web app built and tested (Jest + Supertest for the API, Playwright end to end). Screenshots are in `docs/screenshots/`. NOTES.md has the build decisions and the ASP.NET equivalents.
 
 ---
 
@@ -525,3 +525,6 @@ Created by `npm run db:seed`:
 | `npm run db:seed` | Load demo data |
 | `npm run db:studio` | Open Prisma Studio (DB browser) |
 | `npm test` | Run API integration tests |
+| `npm run test:e2e` | Run browser end-to-end tests (Playwright, uses installed Chrome) |
+| `npm run screenshots` | Capture every screen into `docs/screenshots/` |
+| `npm run smoke` | Quick end-to-end API check against the running dev server |

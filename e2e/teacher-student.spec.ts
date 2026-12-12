@@ -1,5 +1,10 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { expectToast, loginAs } from './helpers';
+
+// One course on the teacher's "My courses" page, found by its title.
+function courseCard(page: Page, title: string) {
+  return page.locator('article').filter({ has: page.getByRole('heading', { name: title }) });
+}
 
 test.describe('Teacher', () => {
   test.beforeEach(async ({ page }) => {
@@ -18,7 +23,7 @@ test.describe('Teacher', () => {
   });
 
   test('marks attendance for a date, and saving again updates it', async ({ page }) => {
-    await page.locator('article').filter({ hasText: 'CS101' }).getByRole('link', { name: 'Take attendance' }).click();
+    await courseCard(page, 'Introduction to Programming').getByRole('link', { name: 'Take attendance' }).click();
     await expect(page.getByRole('heading', { name: /Attendance · Introduction to Programming/ })).toBeVisible();
 
     // A date with no seeded attendance.
@@ -44,7 +49,7 @@ test.describe('Teacher', () => {
   });
 
   test('adds a new assessment in the gradebook and edits a score', async ({ page }) => {
-    await page.locator('article').filter({ hasText: 'CS101' }).getByRole('link', { name: 'Gradebook' }).click();
+    await courseCard(page, 'Introduction to Programming').getByRole('link', { name: 'Gradebook' }).click();
     await expect(page.getByRole('heading', { name: /Gradebook · Introduction to Programming/ })).toBeVisible();
     await expect(page.getByRole('columnheader', { name: 'Midterm' })).toBeVisible();
 

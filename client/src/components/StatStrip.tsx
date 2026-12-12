@@ -10,7 +10,7 @@ export interface Stat {
 export function StatStrip({ stats, loading = false }: { stats: Stat[]; loading?: boolean }) {
   return (
     <dl
-      className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border lg:grid-cols-(--cols)"
+      className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-(--cols)"
       style={{ '--cols': `repeat(${stats.length}, minmax(0, 1fr))` } as React.CSSProperties}
     >
       {stats.map((stat) => (

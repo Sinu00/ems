@@ -43,14 +43,62 @@ const TEACHERS = [
 
 // teacherIndex points into TEACHERS. Sarah (the demo teacher) teaches two courses.
 const COURSES = [
-  { code: 'CS101', title: 'Introduction to Programming', credits: 4, teacherIndex: 0 },
-  { code: 'CS201', title: 'Data Structures and Algorithms', credits: 4, teacherIndex: 0 },
-  { code: 'MATH110', title: 'Calculus I', credits: 3, teacherIndex: 1 },
-  { code: 'MATH210', title: 'Linear Algebra', credits: 3, teacherIndex: 1 },
-  { code: 'PHY101', title: 'Physics: Mechanics', credits: 4, teacherIndex: 2 },
-  { code: 'ENG101', title: 'Academic Writing', credits: 2, teacherIndex: 3 },
-  { code: 'BUS120', title: 'Principles of Management', credits: 3, teacherIndex: 4 },
-  { code: 'CHEM101', title: 'General Chemistry', credits: 4, teacherIndex: 5 },
+  {
+    code: 'CS101',
+    title: 'Introduction to Programming',
+    credits: 4,
+    teacherIndex: 0,
+    description: 'Variables, loops, functions and basic debugging in Python. Weekly lab on Thursdays.',
+  },
+  {
+    code: 'CS201',
+    title: 'Data Structures and Algorithms',
+    credits: 4,
+    teacherIndex: 0,
+    description: 'Lists, trees, hash tables and graphs, and how to reason about running time. Needs CS101.',
+  },
+  {
+    code: 'MATH110',
+    title: 'Calculus I',
+    credits: 3,
+    teacherIndex: 1,
+    description: 'Limits, derivatives and an introduction to integration.',
+  },
+  {
+    code: 'MATH210',
+    title: 'Linear Algebra',
+    credits: 3,
+    teacherIndex: 1,
+    description: 'Vectors, matrices, linear systems and eigenvalues.',
+  },
+  {
+    code: 'PHY101',
+    title: 'Physics: Mechanics',
+    credits: 4,
+    teacherIndex: 2,
+    description: "Motion, forces, energy and momentum, with a fortnightly lab report.",
+  },
+  {
+    code: 'ENG101',
+    title: 'Academic Writing',
+    credits: 2,
+    teacherIndex: 3,
+    description: 'Structuring an argument, citing sources and editing your own work.',
+  },
+  {
+    code: 'BUS120',
+    title: 'Principles of Management',
+    credits: 3,
+    teacherIndex: 4,
+    description: 'Planning, organising and leading teams, taught through case studies.',
+  },
+  {
+    code: 'CHEM101',
+    title: 'General Chemistry',
+    credits: 4,
+    teacherIndex: 5,
+    description: 'Atoms, bonding, reactions and stoichiometry. Lab coat and goggles required.',
+  },
 ];
 
 const FIRST_NAMES = [
@@ -143,7 +191,7 @@ async function main() {
         code: c.code,
         title: c.title,
         credits: c.credits,
-        description: `${c.title}: a ${c.credits}-credit course.`,
+        description: c.description,
         teacherId: teachers[c.teacherIndex].id,
       },
     });

@@ -9,13 +9,11 @@ export function Sidebar({ collapsed }: { collapsed: boolean }) {
   const { user } = useAuth();
   const items = user ? NAV_BY_ROLE[user.role] : [];
 
+  // The outer div paints the background and border for the full page height;
+  // the inner <aside> sticks to the top while the page scrolls.
   return (
-    <aside
-      className={cn(
-        'sticky top-0 flex h-screen shrink-0 flex-col border-r bg-sidebar transition-[width] duration-200',
-        collapsed ? 'w-14' : 'w-56',
-      )}
-    >
+    <div className={cn('shrink-0 border-r bg-sidebar transition-[width] duration-200', collapsed ? 'w-14' : 'w-56')}>
+    <aside className="sticky top-0 flex h-screen flex-col">
       <div className={cn('flex h-14 items-center gap-2 border-b px-4', collapsed && 'justify-center px-0')}>
         <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
           <GraduationCap className="size-4" />
@@ -55,5 +53,6 @@ export function Sidebar({ collapsed }: { collapsed: boolean }) {
         </div>
       )}
     </aside>
+    </div>
   );
 }

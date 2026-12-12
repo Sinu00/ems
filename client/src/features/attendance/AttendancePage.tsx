@@ -73,28 +73,46 @@ export function AttendancePage() {
         <h1 className="text-xl font-semibold tracking-tight">Attendance{course ? ` · ${course.title}` : ''}</h1>
       </div>
 
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
-        <div className="flex items-end gap-3">
-          <div className="grid gap-1.5">
-            <Label htmlFor="attendance-date">Date</Label>
-            <Input
-              id="attendance-date"
-              type="date"
-              value={date}
-              max={todayIso()}
-              onChange={(event) => event.target.value && setDate(event.target.value)}
-              className="w-44"
-            />
+      <div className="mb-4 flex flex-wrap items-end gap-3 rounded-lg border bg-muted/40 p-3">
+        <div className="grid gap-1.5">
+          <Label htmlFor="attendance-date">Date</Label>
+          <Input
+            id="attendance-date"
+            type="date"
+            value={date}
+            max={todayIso()}
+            onChange={(event) => event.target.value && setDate(event.target.value)}
+            className="w-44 bg-background"
+          />
+        </div>
+        <Button
+          variant="outline"
+          className="bg-background"
+          onClick={() => markAll('PRESENT')}
+          disabled={records.length === 0}
+        >
+          <CheckCheck /> Mark everyone present
+        </Button>
+
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
+          <div className="text-right text-xs text-muted-foreground tabular-nums" aria-live="polite">
+            <div>
+              {counts.PRESENT} present · {counts.LATE} late · {counts.ABSENT} absent
+              {counts.unmarked > 0 && <span className="text-foreground"> · {counts.unmarked} not marked</span>}
+            </div>
+            <div>
+              {isDirty
+                ? 'Unsaved changes'
+                : alreadySaved
+                  ? `Saved for ${formatDate(date)}`
+                  : 'Nothing saved for this date yet'}
+            </div>
           </div>
-          <Button variant="outline" onClick={() => markAll('PRESENT')} disabled={records.length === 0}>
-            <CheckCheck /> Mark everyone present
+          <Button onClick={handleSave} disabled={!isDirty || save.isPending || counts.unmarked === records.length}>
+            {save.isPending && <Loader2 className="animate-spin" />}
+            Save attendance
           </Button>
         </div>
-
-        <p className="text-sm text-muted-foreground tabular-nums" aria-live="polite">
-          {counts.PRESENT} present · {counts.LATE} late · {counts.ABSENT} absent
-          {counts.unmarked > 0 && <span className="text-foreground"> · {counts.unmarked} not marked</span>}
-        </p>
       </div>
 
       {isLoading ? (
@@ -144,16 +162,6 @@ export function AttendancePage() {
           </Table>
         </div>
       )}
-
-      <div className="sticky bottom-0 mt-4 flex items-center justify-end gap-3 border-t bg-background/95 py-3 backdrop-blur">
-        <span className="text-sm text-muted-foreground">
-          {isDirty ? 'Unsaved changes' : alreadySaved ? `Saved for ${formatDate(date)}` : 'Nothing saved for this date yet'}
-        </span>
-        <Button onClick={handleSave} disabled={!isDirty || save.isPending || counts.unmarked === records.length}>
-          {save.isPending && <Loader2 className="animate-spin" />}
-          Save attendance
-        </Button>
-      </div>
     </>
   );
 }

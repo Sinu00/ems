@@ -54,9 +54,9 @@ export function StudentOverviewPage() {
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
                   <TableHead>Course</TableHead>
-                  <TableHead>Teacher</TableHead>
-                  <TableHead className="text-right">Credits</TableHead>
-                  <TableHead className="w-48">Attendance</TableHead>
+                  <TableHead className="hidden md:table-cell">Teacher</TableHead>
+                  <TableHead className="hidden text-right md:table-cell">Credits</TableHead>
+                  <TableHead className="sm:w-48">Attendance</TableHead>
                   <TableHead className="text-right">Average</TableHead>
                 </TableRow>
               </TableHeader>
@@ -65,15 +65,17 @@ export function StudentOverviewPage() {
                   const rate = attendanceByCourse.get(course.id) ?? null;
                   return (
                     <TableRow key={course.id}>
-                      <TableCell>
+                      <TableCell className="whitespace-normal">
                         <span className="mr-2 font-mono text-xs text-muted-foreground">{course.code}</span>
                         <span className="font-medium">{course.title}</span>
                       </TableCell>
-                      <TableCell className="text-muted-foreground">{course.teacherName ?? 'Not assigned'}</TableCell>
-                      <TableCell className="text-right tabular-nums">{course.credits}</TableCell>
+                      <TableCell className="hidden text-muted-foreground md:table-cell">
+                        {course.teacherName ?? 'Not assigned'}
+                      </TableCell>
+                      <TableCell className="hidden text-right tabular-nums md:table-cell">{course.credits}</TableCell>
                       <TableCell>
                         <div className="flex items-center gap-2">
-                          <ProgressBar value={rate} className="w-24" />
+                          <ProgressBar value={rate} className="hidden w-24 sm:block" />
                           <span className="text-xs tabular-nums">{formatPercent(rate)}</span>
                         </div>
                       </TableCell>
@@ -89,8 +91,15 @@ export function StudentOverviewPage() {
         )}
 
         <p className="text-xs text-muted-foreground">
-          Details: <Link to="/student/attendance" className="underline-offset-4 hover:underline">attendance history</Link>{' '}
-          · <Link to="/student/grades" className="underline-offset-4 hover:underline">grades by assessment</Link>
+          See your{' '}
+          <Link to="/student/attendance" className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">
+            attendance history
+          </Link>{' '}
+          and{' '}
+          <Link to="/student/grades" className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">
+            grades by assessment
+          </Link>
+          .
         </p>
       </section>
     </>

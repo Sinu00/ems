@@ -58,10 +58,10 @@ export function DashboardPage() {
               <EmptyState title="No attendance recorded in the last 30 days" />
             ) : (
               <ChartContainer config={attendanceChart} className="aspect-[2/1]" aria-label="Attendance rate chart">
-                <LineChart data={trend} margin={{ left: -16, right: 8, top: 4 }}>
+                <LineChart data={trend} margin={{ left: 0, right: 8, top: 4 }}>
                   <CartesianGrid vertical={false} />
                   <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} minTickGap={28} />
-                  <YAxis domain={[50, 100]} tickLine={false} axisLine={false} unit="%" width={48} />
+                  <YAxis domain={[50, 100]} ticks={[50, 75, 100]} tickLine={false} axisLine={false} unit="%" width={44} />
                   <ChartTooltip content={<ChartTooltipContent valueSuffix="%" />} />
                   <Line dataKey="rate" type="linear" stroke="var(--color-rate)" strokeWidth={1.75} dot={false} />
                 </LineChart>

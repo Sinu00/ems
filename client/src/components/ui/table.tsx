@@ -32,7 +32,7 @@ function TableHead({ className, ...props }: React.ComponentProps<'th'>) {
     <th
       data-slot="table-head"
       className={cn(
-        'h-10 px-3 text-left align-middle text-xs font-medium whitespace-nowrap text-muted-foreground',
+        'h-10 px-2 text-left align-middle text-xs font-medium whitespace-nowrap text-muted-foreground sm:px-3',
         className,
       )}
       {...props}
@@ -41,7 +41,9 @@ function TableHead({ className, ...props }: React.ComponentProps<'th'>) {
 }
 
 function TableCell({ className, ...props }: React.ComponentProps<'td'>) {
-  return <td data-slot="table-cell" className={cn('px-3 py-2.5 align-middle whitespace-nowrap', className)} {...props} />;
+  return (
+    <td data-slot="table-cell" className={cn('px-2 py-2.5 align-middle whitespace-nowrap sm:px-3', className)} {...props} />
+  );
 }
 
 export { Table, TableHeader, TableBody, TableRow, TableHead, TableCell };
