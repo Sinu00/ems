@@ -7,8 +7,8 @@
     "client"
   ],
   "scripts": {
-    "dev": "npm run dev -w server",
-    "build": "npm run build -w server",
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w server && npm run build -w client",
     "start": "npm run start -w server",
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose down",
@@ -16,7 +16,9 @@
     "db:seed": "npm run db:seed -w server",
     "db:studio": "npm run db:studio -w server",
     "test": "npm test -w server",
-    "smoke": "npm run smoke -w server"
+    "test:e2e": "playwright test",
+    "smoke": "npm run smoke -w server",
+    "screenshots": "playwright test --project=screenshots"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",

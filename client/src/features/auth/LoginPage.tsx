@@ -66,20 +66,28 @@ export function LoginPage() {
           </div>
           EMS
         </div>
-        <div className="max-w-md space-y-3">
-          <p className="text-2xl font-semibold tracking-tight">Students, courses, attendance and grades, in one place.</p>
-          <p className="text-sm text-zinc-400">
-            Admins run the school, teachers take attendance and enter grades, students follow their progress.
-          </p>
-        </div>
-        <p className="text-xs text-zinc-500">Education Management System</p>
+        <dl className="max-w-sm space-y-4 text-sm">
+          <div>
+            <dt className="font-medium">Office staff</dt>
+            <dd className="text-zinc-400">Students, teachers, courses and enrollments.</dd>
+          </div>
+          <div>
+            <dt className="font-medium">Teachers</dt>
+            <dd className="text-zinc-400">Rosters, daily attendance and the gradebook.</dd>
+          </div>
+          <div>
+            <dt className="font-medium">Students</dt>
+            <dd className="text-zinc-400">Your courses, attendance record and grades.</dd>
+          </div>
+        </dl>
+        <p className="text-xs text-zinc-500">Trouble logging in? Ask the school office to reset your password.</p>
       </div>
 
       <div className="flex items-center justify-center p-6">
         <div className="w-full max-w-sm space-y-6">
           <div className="space-y-1">
             <h1 className="text-2xl font-semibold tracking-tight">Log in</h1>
-            <p className="text-sm text-muted-foreground">Enter your email and password to continue.</p>
+            <p className="text-sm text-muted-foreground">Use your school email address.</p>
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
@@ -108,7 +116,7 @@ export function LoginPage() {
           </form>
 
           <div className="space-y-2">
-            <p className="text-xs text-muted-foreground">Demo accounts (fills the form)</p>
+            <p className="text-xs text-muted-foreground">Demo data: fill in a seeded account</p>
             <div className="grid grid-cols-3 gap-2">
               {DEMO_ACCOUNTS.map((account) => (
                 <Button

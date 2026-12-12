@@ -2,13 +2,7 @@
 // loading skeletons and an empty state. The API does the paging and sorting;
 // TanStack Table just renders the current page ("manual" mode).
 import { useEffect, useState, type ReactNode } from 'react';
-import {
-  flexRender,
-  getCoreRowModel,
-  useReactTable,
-  type ColumnDef,
-  type SortingState,
-} from '@tanstack/react-table';
+import { flexRender, getCoreRowModel, useReactTable, type ColumnDef } from '@tanstack/react-table';
 import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Input } from '@/components/ui/input';
@@ -56,22 +50,20 @@ export function DataTable<T>({
     return () => clearTimeout(timer);
   }, [searchText, params.search, onParamsChange]);
 
-  const sorting: SortingState = params.sortBy ? [{ id: params.sortBy, desc: params.order === 'desc' }] : [];
-
   const table = useReactTable({
     data: data ?? [],
     columns,
     getCoreRowModel: getCoreRowModel(),
     manualPagination: true,
-    manualSorting: true,
     pageCount: meta?.totalPages ?? -1,
-    state: { sorting },
-    enableSortingRemoval: false,
-    onSortingChange: (updater) => {
-      const next = typeof updater === 'function' ? updater(sorting) : updater;
-      if (next[0]) onParamsChange({ sortBy: next[0].id, order: next[0].desc ? 'desc' : 'asc' });
-    },
   });
+
+  // Sorting is done by the API. A column is sortable unless it sets enableSorting: false,
+  // and its id is the field name the API sorts by (e.g. 'name', 'rollNumber').
+  function toggleSort(columnId: string) {
+    const nextOrder = params.sortBy === columnId && params.order === 'asc' ? 'desc' : 'asc';
+    onParamsChange({ sortBy: columnId, order: nextOrder });
+  }
 
   const from = meta && meta.total > 0 ? (meta.page - 1) * meta.limit + 1 : 0;
   const to = meta ? Math.min(meta.page * meta.limit, meta.total) : 0;
@@ -98,15 +90,15 @@ export function DataTable<T>({
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id} className="hover:bg-transparent">
                 {headerGroup.headers.map((header) => {
-                  const canSort = header.column.getCanSort();
-                  const sorted = header.column.getIsSorted();
+                  const canSort = header.column.columnDef.enableSorting !== false;
+                  const sorted = params.sortBy === header.column.id ? params.order : false;
                   const label = flexRender(header.column.columnDef.header, header.getContext());
                   return (
                     <TableHead key={header.id} aria-sort={sorted ? (sorted === 'asc' ? 'ascending' : 'descending') : undefined}>
                       {canSort ? (
                         <button
                           type="button"
-                          onClick={header.column.getToggleSortingHandler()}
+                          onClick={() => toggleSort(header.column.id)}
                           className="-ml-1 inline-flex items-center gap-1 rounded px-1 py-0.5 hover:text-foreground"
                         >
                           {label}
