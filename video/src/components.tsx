@@ -5,7 +5,10 @@ import React, { type CSSProperties, type ReactNode } from 'react';
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { color, font, PAD_X } from './theme';
 
-export type SceneProps = { dur: number }; // narration length of the scene, in frames
+export type SceneProps = {
+  dur: number; // narration length of the scene, in frames
+  kicker: string; // small label above the headline, from the script file
+};
 
 const easeOut = Easing.bezier(0.2, 0, 0, 1);
 

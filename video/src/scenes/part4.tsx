@@ -10,7 +10,7 @@ const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const FEATURES = ['auth', 'dashboard', 'students', 'teachers', 'courses', 'attendance', 'grades', 'student-portal'];
 const STUDENT_FILES = ['api.ts', 'StudentsPage.tsx', 'StudentFormDialog.tsx', 'StudentDetailsDialog.tsx', 'schema.ts'];
 
-export const S27: React.FC<SceneProps> = ({ dur }) => {
+export const S27: React.FC<SceneProps> = ({ dur, kicker }) => {
   const frame = useCurrentFrame();
   const query = at(dur, 0.5);
   const mutate = at(dur, 0.68);
@@ -23,7 +23,7 @@ export const S27: React.FC<SceneProps> = ({ dur }) => {
   const dip = interpolate(frame, [refresh, refresh + 5, refresh + 12], [1, 0.25, 1], clamp);
   return (
     <Fill>
-      <Header kicker="ഓരോ feature-നും ഒരു folder" title="Frontend: one folder per feature" />
+      <Header kicker={kicker} title="Frontend: one folder per feature" />
       <Reveal at={0} style={{ position: 'absolute', left: PAD_X, top: 300 }}>
         <Label size={24} mono>
           client/src/features/
@@ -75,14 +75,14 @@ const CS_ROWS: Array<[string, string]> = [
 // 28. One Axios instance, token in memory
 const PAGES = ['StudentsPage', 'AttendancePage', 'GradebookPage', 'MyCoursesPage'];
 
-export const S28: React.FC<SceneProps> = ({ dur }) => {
+export const S28: React.FC<SceneProps> = ({ dur, kicker }) => {
   const frame = useCurrentFrame();
   const mem = at(dur, 0.55);
   const ls = at(dur, 0.75);
   const strike = progress(frame, ls + 10, 12);
   return (
     <Fill>
-      <Header kicker="ഒരൊറ്റ Axios instance" title="Every call goes through lib/api.ts" />
+      <Header kicker={kicker} title="Every call goes through lib/api.ts" />
       {PAGES.map((p, i) => (
         <React.Fragment key={p}>
           <Box x={140} y={310 + i * 96} w={400} h={76} at={at(dur, 0.02 + i * 0.04)} style={{ padding: '0 24px' }}>
@@ -116,7 +116,7 @@ export const S28: React.FC<SceneProps> = ({ dur }) => {
 };
 
 // 29. ProtectedRoute, but the server decides
-export const S29: React.FC<SceneProps> = ({ dur }) => {
+export const S29: React.FC<SceneProps> = ({ dur, kicker }) => {
   const frame = useCurrentFrame();
   const typed = '/admin/students';
   const typeStart = 6;
@@ -127,7 +127,7 @@ export const S29: React.FC<SceneProps> = ({ dur }) => {
   const server = at(dur, 0.66);
   return (
     <Fill>
-      <Header kicker="തെറ്റായ role ആണെങ്കിൽ" title="Wrong role? Back to your own home" />
+      <Header kicker={kicker} title="Wrong role? Back to your own home" />
       <Box x={140} y={300} w={1000} h={84} at={0} tone={redirected ? 'accent' : 'default'} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start', gap: 6 }}>
         <span style={{ fontFamily: font.mono, fontSize: 28, color: color.faint }}>localhost:5173</span>
         <span style={{ fontFamily: font.mono, fontSize: 28, color: redirected ? color.accent : color.text, opacity: redirected ? flash : 1 }}>
@@ -171,9 +171,9 @@ export const S29: React.FC<SceneProps> = ({ dur }) => {
 };
 
 // 30. API tests
-export const S30: React.FC<SceneProps> = ({ dur }) => (
+export const S30: React.FC<SceneProps> = ({ dur, kicker }) => (
   <Fill>
-    <Header kicker="Testing, ആദ്യത്തെ level" title="32 API integration tests" />
+    <Header kicker={kicker} title="32 API integration tests" />
     <Code
       x={140}
       y={300}
@@ -213,11 +213,11 @@ const STEPS = [
   'Change to Late, save again: updated, not duplicated',
 ];
 
-export const S31: React.FC<SceneProps> = ({ dur }) => {
+export const S31: React.FC<SceneProps> = ({ dur, kicker }) => {
   const frame = useCurrentFrame();
   return (
     <Fill>
-      <Header kicker="Real browser-ൽ test" title="16 end-to-end tests in real Chrome" />
+      <Header kicker={kicker} title="16 end-to-end tests in real Chrome" />
       <Box x={140} y={300} w={940} h={560} at={0} style={{ justifyContent: 'flex-start', padding: 0 }}>
         <div style={{ height: 56, display: 'flex', alignItems: 'center', padding: '0 26px', borderBottom: `1px solid ${color.line}`, fontFamily: font.mono, fontSize: 20, color: color.muted }}>
           teacher-student.spec.ts · Chrome
@@ -271,7 +271,7 @@ const RECAP = [
   '32 API tests · 16 E2E tests · 35 smoke checks',
 ];
 
-export const S32: React.FC<SceneProps> = ({ dur }) => {
+export const S32: React.FC<SceneProps> = ({ dur, kicker }) => {
   const frame = useCurrentFrame();
   const out = at(dur, 0.86);
   const listOpacity = interpolate(frame, [out, out + 12], [1, 0], clamp);
@@ -279,7 +279,7 @@ export const S32: React.FC<SceneProps> = ({ dur }) => {
   return (
     <Fill>
       <div style={{ opacity: listOpacity }}>
-        <Header kicker="ചുരുക്കത്തിൽ" title="Five things to remember" />
+        <Header kicker={kicker} title="Five things to remember" />
         {RECAP.map((r, i) => (
           <Reveal key={r} at={at(dur, 0.04 + i * 0.09)} x={-20} y={0} style={{ position: 'absolute', left: 140, top: 310 + i * 112, display: 'flex', alignItems: 'baseline', gap: 34 }}>
             <span style={{ fontFamily: font.sans, fontSize: 40, fontWeight: 600, color: color.accent, width: 40, fontVariantNumeric: 'tabular-nums' }}>{i + 1}</span>

@@ -48,7 +48,7 @@ const Segmented: React.FC<{ value: Status }> = ({ value }) => (
 );
 
 // 20. The attendance sheet
-export const S20: React.FC<SceneProps> = ({ dur }) => {
+export const S20: React.FC<SceneProps> = ({ dur, kicker }) => {
   const frame = useCurrentFrame();
   const dateAt = at(dur, 0.2);
   const markAll = at(dur, 0.5);
@@ -62,7 +62,7 @@ export const S20: React.FC<SceneProps> = ({ dur }) => {
   };
   return (
     <Fill>
-      <Header kicker="Attendance എടുക്കുന്നത്" title="Pick a date, mark each student" />
+      <Header kicker={kicker} title="Pick a date, mark each student" />
       <Box x={140} y={290} w={1640} h={660} at={0} style={{ justifyContent: 'flex-start', padding: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '26px 32px', borderBottom: `1px solid ${color.line}` }}>
           <div style={{ whiteSpace: 'nowrap' }}>
@@ -136,11 +136,11 @@ export const S20: React.FC<SceneProps> = ({ dur }) => {
 };
 
 // 21. One PUT for the whole class
-export const S21: React.FC<SceneProps> = ({ dur }) => {
+export const S21: React.FC<SceneProps> = ({ dur, kicker }) => {
   const send = at(dur, 0.3);
   return (
     <Fill>
-      <Header kicker="ഒറ്റ PUT request" title="Save sends the whole class at once" />
+      <Header kicker={kicker} title="Save sends the whole class at once" />
       <Code
         x={140}
         y={310}
@@ -185,14 +185,14 @@ const SAVED = [
   { name: 'Connor Garcia', first: 'LATE', second: 'LATE' },
 ];
 
-export const S22: React.FC<SceneProps> = ({ dur }) => {
+export const S22: React.FC<SceneProps> = ({ dur, kicker }) => {
   const frame = useCurrentFrame();
   const first = at(dur, 0.18);
   const second = at(dur, 0.6);
   const changed = frame >= second;
   return (
     <Fill>
-      <Header kicker="ഒരു transaction-ൽ upsert" title="Saved together, never duplicated" />
+      <Header kicker={kicker} title="Saved together, never duplicated" />
       <Code
         x={140}
         y={300}
@@ -265,7 +265,7 @@ export const S22: React.FC<SceneProps> = ({ dur }) => {
 };
 
 // 23. Attendance percentage
-export const S23: React.FC<SceneProps> = ({ dur }) => {
+export const S23: React.FC<SceneProps> = ({ dur, kicker }) => {
   const frame = useCurrentFrame();
   const cells = [...Array(17).fill('P'), 'L', 'A', 'A', 'A'] as const;
   const group = at(dur, 0.55);
@@ -274,7 +274,7 @@ export const S23: React.FC<SceneProps> = ({ dur }) => {
   const gap = 10;
   return (
     <Fill>
-      <Header kicker="Late-ഉം attended ആണ്" title="(PRESENT + LATE) ÷ total" />
+      <Header kicker={kicker} title="(PRESENT + LATE) ÷ total" />
       <Reveal at={2} style={{ position: 'absolute', left: 140, top: 320 }}>
         <Label size={28} tone="text" weight={600}>
           Aisha Khan · CS101 · 21 class days
@@ -339,7 +339,7 @@ export const S23: React.FC<SceneProps> = ({ dur }) => {
 };
 
 // 24. Assessments and max score
-export const S24: React.FC<SceneProps> = ({ dur }) => {
+export const S24: React.FC<SceneProps> = ({ dur, kicker }) => {
   const frame = useCurrentFrame();
   const bad = at(dur, 0.7);
   const isBad = frame >= bad;
@@ -350,7 +350,7 @@ export const S24: React.FC<SceneProps> = ({ dur }) => {
   ];
   return (
     <Fill>
-      <Header kicker="മൂന്ന് assessments" title="Each assessment has a max score" />
+      <Header kicker={kicker} title="Each assessment has a max score" />
       {items.map((it, i) => (
         <Box key={it.n} x={140 + i * 560} y={320} w={520} h={190} at={at(dur, it.t)}>
           <div style={{ fontFamily: font.sans, fontSize: 36, fontWeight: 600, color: color.text }}>{it.n}</div>
@@ -380,7 +380,7 @@ export const S24: React.FC<SceneProps> = ({ dur }) => {
 };
 
 // 25. Gradebook: one editable column
-export const S25: React.FC<SceneProps> = ({ dur }) => {
+export const S25: React.FC<SceneProps> = ({ dur, kicker }) => {
   const frame = useCurrentFrame();
   const select = at(dur, 0.12);
   const dim = interpolate(frame, [select + 6, select + 20], [1, 0.32], clamp);
@@ -393,7 +393,7 @@ export const S25: React.FC<SceneProps> = ({ dur }) => {
   const rows = CS101.slice(0, 5);
   return (
     <Fill>
-      <Header kicker="Gradebook" title="Pick an assessment, edit one column" />
+      <Header kicker={kicker} title="Pick an assessment, edit one column" />
       <Box x={140} y={290} w={1640} h={590} at={0} style={{ justifyContent: 'flex-start', padding: 0 }}>
         <div />
       </Box>
@@ -464,7 +464,7 @@ const COURSES = [
   { code: 'BUS120', credits: 3, p: [77.5, 80.0, 76.5] },
 ];
 
-export const S26: React.FC<SceneProps> = ({ dur }) => {
+export const S26: React.FC<SceneProps> = ({ dur, kicker }) => {
   const lines = [
     { n: 'Assignment 1', s: '16 / 20', p: '80.0%' },
     { n: 'Quiz 1', s: '8 / 10', p: '80.0%' },
@@ -475,7 +475,7 @@ export const S26: React.FC<SceneProps> = ({ dur }) => {
   const overall = at(dur, 0.74);
   return (
     <Fill>
-      <Header kicker="Averages എങ്ങനെ" title="score ÷ maxScore, then plain averages" />
+      <Header kicker={kicker} title="score ÷ maxScore, then plain averages" />
       <Reveal at={0} style={{ position: 'absolute', left: 140, top: 300 }}>
         <Label size={26} tone="text" weight={600}>
           Aisha Khan · CS101

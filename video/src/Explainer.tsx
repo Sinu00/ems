@@ -1,7 +1,8 @@
-// The whole video: one voiceover track, 32 scenes placed on the exact timings in timing.ts.
-import React, { useEffect, useState } from 'react';
+// The whole video, driven by one script file (props): one voiceover track, and 32 scenes
+// placed on the millisecond timings and kickers in that file.
+import React, { useEffect, useMemo, useState } from 'react';
 import { AbsoluteFill, Audio, continueRender, delayRender, interpolate, Sequence, staticFile, useCurrentFrame } from 'remotion';
-import { SCENES, TOTAL_FRAMES } from './timing';
+import { buildScenes, msToFrames, type SceneTiming, type ScriptFile } from './timing';
 import { color, font, PAD_X } from './theme';
 import type { SceneProps } from './components';
 import { S01, S02, S03, S04, S05, S06, S07, S08, S09 } from './scenes/part1';
@@ -28,9 +29,9 @@ const SceneShell: React.FC<{ slot: number; fadeIn: boolean; children: React.Reac
 };
 
 // Footer: scene number and a thin progress line. Lives outside the scenes, so it never blinks.
-const Footer: React.FC = () => {
+const Footer: React.FC<{ scenes: SceneTiming[]; totalFrames: number }> = ({ scenes, totalFrames }) => {
   const frame = useCurrentFrame();
-  const current = [...SCENES].reverse().find((s) => frame >= s.from) ?? SCENES[0];
+  const current = [...scenes].reverse().find((s) => frame >= s.from) ?? scenes[0];
   return (
     <>
       <div
@@ -48,10 +49,10 @@ const Footer: React.FC = () => {
       >
         <span>EMS · how it is built</span>
         <span style={{ fontVariantNumeric: 'tabular-nums' }}>
-          {String(current.id).padStart(2, '0')} / {SCENES.length}
+          {String(current.id).padStart(2, '0')} / {scenes.length}
         </span>
       </div>
-      <div style={{ position: 'absolute', left: 0, bottom: 0, height: 3, width: `${(frame / TOTAL_FRAMES) * 100}%`, background: color.accent }} />
+      <div style={{ position: 'absolute', left: 0, bottom: 0, height: 3, width: `${(frame / totalFrames) * 100}%`, background: color.accent }} />
     </>
   );
 };
@@ -70,23 +71,24 @@ function useFonts() {
   }, [handle]);
 }
 
-export const Explainer: React.FC = () => {
+export const Explainer: React.FC<ScriptFile> = (script) => {
   useFonts();
+  const scenes = useMemo(() => buildScenes(script), [script]);
   return (
     <AbsoluteFill style={{ background: color.bg }}>
-      <Audio src={staticFile('voiceover.mp3')} />
-      {SCENES.map((s) => {
+      <Audio src={staticFile(script.audio)} />
+      {scenes.map((s) => {
         const Scene = SCENE_COMPONENTS[s.id];
         // Starts exactly at the narration's first frame; stays on screen until the next scene starts.
         return (
           <Sequence key={s.id} name={`Scene ${s.id}`} from={s.from} durationInFrames={s.slotFrames}>
             <SceneShell slot={s.slotFrames} fadeIn={s.id !== 1}>
-              <Scene dur={s.durationInFrames} />
+              <Scene dur={s.durationInFrames} kicker={s.kicker} />
             </SceneShell>
           </Sequence>
         );
       })}
-      <Footer />
+      <Footer scenes={scenes} totalFrames={msToFrames(script.totalMs)} />
     </AbsoluteFill>
   );
 };

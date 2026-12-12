@@ -15,7 +15,7 @@ const FILES = [
   { file: 'schema.ts', what: 'Zod: what a valid request looks like', t: 0.36 },
 ];
 
-export const S10: React.FC<SceneProps> = ({ dur }) => {
+export const S10: React.FC<SceneProps> = ({ dur, kicker }) => {
   const frame = useCurrentFrame();
   const same = at(dur, 0.62);
   const rowH = 46;
@@ -26,7 +26,7 @@ export const S10: React.FC<SceneProps> = ({ dur }) => {
   }
   return (
     <Fill>
-      <Header kicker="ഓരോ module-നും 4 files" title="Every module, the same four files" />
+      <Header kicker={kicker} title="Every module, the same four files" />
       <Reveal at={0} style={{ position: 'absolute', left: PAD_X, top: 300 }}>
         <Label size={24} mono>
           server/src/modules/
@@ -81,7 +81,7 @@ const LAYERS = [
   { name: 'PostgreSQL', file: '', note: '', t: 0.02 },
 ];
 
-export const S11: React.FC<SceneProps> = ({ dur }) => {
+export const S11: React.FC<SceneProps> = ({ dur, kicker }) => {
   const frame = useCurrentFrame();
   const rail: Array<[number, number]> = [
     [1110, 316],
@@ -89,7 +89,7 @@ export const S11: React.FC<SceneProps> = ({ dur }) => {
   ];
   return (
     <Fill>
-      <Header kicker="ഓരോ layer-ന്റെയും ജോലി" title="Controller, service, Prisma" />
+      <Header kicker={kicker} title="Controller, service, Prisma" />
       {LAYERS.map((l, i) => {
         const start = at(dur, l.t);
         const key = l.note !== '';
@@ -120,7 +120,7 @@ export const S11: React.FC<SceneProps> = ({ dur }) => {
 const ROW1 = ['helmet', 'cors', 'express.json', 'cookieParser', 'pino-http'];
 const ROW2 = ['authenticate', 'requireRole', 'validate', 'controller'];
 
-export const S12: React.FC<SceneProps> = ({ dur }) => {
+export const S12: React.FC<SceneProps> = ({ dur, kicker }) => {
   const frame = useCurrentFrame();
   const r1 = ROW1.map((name, i) => ({ name, x: 140 + i * 342, y: 380, w: 270, t: at(dur, 0.06 + i * 0.075) }));
   const r2 = ROW2.map((name, i) => ({ name, x: 140 + i * 433, y: 650, w: 340, t: at(dur, 0.56 + i * 0.1) }));
@@ -156,7 +156,7 @@ export const S12: React.FC<SceneProps> = ({ dur }) => {
   const shownDot = dot as P | null;
   return (
     <Fill>
-      <Header kicker="ഒരു request-ന്റെ യാത്ര" title="What a request passes through" />
+      <Header kicker={kicker} title="What a request passes through" />
       <Reveal at={0} style={{ position: 'absolute', left: 140, top: 330 }}>
         <Label size={24}>app.ts · every request</Label>
       </Reveal>
@@ -198,9 +198,9 @@ const SOURCES = [
   { from: 'service', code: '404 · 409' },
 ];
 
-export const S13: React.FC<SceneProps> = ({ dur }) => (
+export const S13: React.FC<SceneProps> = ({ dur, kicker }) => (
   <Fill>
-    <Header kicker="ഒരൊറ്റ errorHandler" title="Every error leaves the same way" />
+    <Header kicker={kicker} title="Every error leaves the same way" />
     {SOURCES.map((s, i) => {
       const y = 320 + i * 120;
       const start = at(dur, 0.04 + i * 0.07);
@@ -255,11 +255,11 @@ const TAGS = [
   { tag: 'Grades', n: 2 },
 ];
 
-export const S14: React.FC<SceneProps> = ({ dur }) => {
+export const S14: React.FC<SceneProps> = ({ dur, kicker }) => {
   const frame = useCurrentFrame();
   return (
     <Fill>
-      <Header kicker="ആകെ 31 endpoints" title="31 endpoints under /api" />
+      <Header kicker={kicker} title="31 endpoints under /api" />
       <Abs x={140} y={300}>
         <div style={{ fontFamily: font.sans, fontSize: 280, fontWeight: 700, color: color.text, letterSpacing: '-0.05em', lineHeight: 1 }}>
           <Counter value={31} at={4} len={36} />
@@ -290,7 +290,7 @@ export const S14: React.FC<SceneProps> = ({ dur }) => {
 };
 
 // 15. Login
-export const S15: React.FC<SceneProps> = ({ dur }) => {
+export const S15: React.FC<SceneProps> = ({ dur, kicker }) => {
   const frame = useCurrentFrame();
   const tokenAt = at(dur, 0.55);
   const left = Math.max(0, 15 * 60 - Math.floor(Math.max(0, frame - tokenAt) / 30));
@@ -298,7 +298,7 @@ export const S15: React.FC<SceneProps> = ({ dur }) => {
   const ss = String(left % 60).padStart(2, '0');
   return (
     <Fill>
-      <Header kicker="Login എങ്ങനെ" title="Login: bcrypt, then a 15-minute token" />
+      <Header kicker={kicker} title="Login: bcrypt, then a 15-minute token" />
       <Code
         x={140}
         y={330}
@@ -332,11 +332,11 @@ export const S15: React.FC<SceneProps> = ({ dur }) => {
 };
 
 // 16. Refresh token in an httpOnly cookie
-export const S16: React.FC<SceneProps> = ({ dur }) => {
+export const S16: React.FC<SceneProps> = ({ dur, kicker }) => {
   const t = (f: number) => at(dur, f);
   return (
     <Fill>
-      <Header kicker="Refresh token cookie-ൽ" title="Refresh token: a 7-day httpOnly cookie" />
+      <Header kicker={kicker} title="Refresh token: a 7-day httpOnly cookie" />
       <Code
         x={140}
         y={320}
@@ -386,12 +386,12 @@ const MSGS = [
   { text: '200  data', dir: -1, tone: 'accent', t: 0.82 },
 ] as const;
 
-export const S17: React.FC<SceneProps> = ({ dur }) => {
+export const S17: React.FC<SceneProps> = ({ dur, kicker }) => {
   const L = 520;
   const R = 1400;
   return (
     <Fill>
-      <Header kicker="Token expire ആയാൽ" title="Expired token: refresh once, retry" />
+      <Header kicker={kicker} title="Expired token: refresh once, retry" />
       <Box x={L - 180} y={290} w={360} h={70} at={0} style={{ alignItems: 'center', padding: 0 }}>
         <span style={{ fontFamily: font.sans, fontSize: 26, fontWeight: 600, color: color.text }}>Browser · Axios</span>
       </Box>
@@ -421,7 +421,7 @@ export const S17: React.FC<SceneProps> = ({ dur }) => {
 };
 
 // 18. authenticate + requireRole = [Authorize(Roles)]
-export const S18: React.FC<SceneProps> = ({ dur }) => {
+export const S18: React.FC<SceneProps> = ({ dur, kicker }) => {
   const frame = useCurrentFrame();
   const ex = at(dur, 0.45);
   const cs = at(dur, 0.6);
@@ -429,7 +429,7 @@ export const S18: React.FC<SceneProps> = ({ dur }) => {
   const slideR = (1 - progress(frame, cs, 18)) * 60;
   return (
     <Fill>
-      <Header kicker="Role check" title="authenticate, then requireRole" />
+      <Header kicker={kicker}title="authenticate, then requireRole" />
       <Box x={140} y={300} w={1640} h={120} at={0} style={{ flexDirection: 'row', alignItems: 'center', gap: 40 }}>
         <span style={{ fontFamily: font.mono, fontSize: 30, color: color.accent }}>authenticate</span>
         <span style={{ fontFamily: font.sans, fontSize: 28, color: color.text }}>
@@ -468,14 +468,14 @@ export const S18: React.FC<SceneProps> = ({ dur }) => {
 };
 
 // 19. Ownership check
-export const S19: React.FC<SceneProps> = ({ dur }) => {
+export const S19: React.FC<SceneProps> = ({ dur, kicker }) => {
   const frame = useCurrentFrame();
   const req = at(dur, 0.38);
   const deny = at(dur, 0.72);
   const denied = frame >= deny;
   return (
     <Fill>
-      <Header kicker="Role check മാത്രം പോരാ" title="Owning the course matters too" />
+      <Header kicker={kicker} title="Owning the course matters too" />
       <Box x={140} y={330} w={480} h={180} at={0}>
         <BoxText title="Sarah Mitchell" sub="TEACHER · teaches CS101, CS201" size={34} />
       </Box>

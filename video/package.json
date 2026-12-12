@@ -6,6 +6,7 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts EmsExplainer out/ems-explainer.mp4",
+    "render:en": "remotion render src/index.ts EmsExplainer out/ems-explainer-en.mp4 --props=./script.en.json",
     "still": "remotion still src/index.ts EmsExplainer out/still.png",
     "typecheck": "tsc --noEmit"
   },

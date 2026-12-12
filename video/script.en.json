@@ -1,0 +1,264 @@
+{
+  "title": "EMS: how this system is built",
+  "language": "en",
+  "audio": "voiceover-en.mp3",
+  "totalMs": 301910,
+  "segments": [
+    {
+      "id": 1,
+      "narration": "This is EMS, an Education Management System for a college. Let's take a simple look at how it's built.",
+      "kicker": "This is EMS",
+      "onScreen": "Title card, visible from frame 0: kicker \"This is EMS\", a large \"EMS\" and \"Education Management System\". The app's login screenshot rises in on the right, then the caption \"How it is built, scene by scene\".",
+      "startMs": 0,
+      "durationMs": 6760
+    },
+    {
+      "id": 2,
+      "narration": "There are three roles. The admin manages everything, the teacher enters attendance and grades, and the student sees them.",
+      "kicker": "Three roles",
+      "onScreen": "Headline \"Three roles, three sidebars\". Three columns: Admin (Dashboard, Students, Teachers, Courses), Teacher (My courses), Student (Overview, Attendance, Grades). Under each: its job (Manages everything / Enters attendance and grades / Sees their own records) and a screenshot of that role's screen.",
+      "startMs": 7210,
+      "durationMs": 6800
+    },
+    {
+      "id": 3,
+      "narration": "The backend is Node, Express 5 and TypeScript, and the database is PostgreSQL. The frontend is built with React, Vite and shadcn/ui.",
+      "kicker": "The stack",
+      "onScreen": "Headline \"Three parts, all TypeScript\". Three boxes with arrows: React app (client/: React 19 + Vite, shadcn/ui, Tailwind, TanStack Query) → Express API (server/: Node + Express 5, TypeScript, Zod, JWT auth, pino logs) → PostgreSQL (Docker, port 5433: Prisma ORM, 7 tables, 1 migration). Caption: \"One repo, two npm workspaces. npm run dev starts both.\"",
+      "startMs": 14460,
+      "durationMs": 10720
+    },
+    {
+      "id": 4,
+      "narration": "The database has 7 tables in total: User, Student, Teacher, Course, Enrollment, Attendance and Grade.",
+      "kicker": "7 tables in total",
+      "onScreen": "Headline \"Seven tables\". ER diagram drawing in as each name is spoken: User at the top; Student and Teacher under it; Enrollment (highlighted) linked to Student and to Course; Course under Teacher; Attendance and Grade under Enrollment. Caption: \"Each line is a foreign key.\"",
+      "startMs": 25630,
+      "durationMs": 9440
+    },
+    {
+      "id": 5,
+      "narration": "Login details live in the User table: email, password hash and role. Student and Teacher are just profile tables for that User.",
+      "kicker": "Login lives in User",
+      "onScreen": "Headline \"User holds the login\". User table: id (uuid), email (unique), passwordHash (bcrypt), name, role (ADMIN | TEACHER | STUDENT). Linked to Student (userId → User, unique; rollNumber; yearOfStudy) and Teacher (userId → User, unique; employeeId; department). Caption: \"Student and Teacher are profiles. Each points to exactly one User.\"",
+      "startMs": 35520,
+      "durationMs": 9160
+    },
+    {
+      "id": 6,
+      "narration": "The centre of this model is Enrollment, the record that one student joined one course. Attendance and Grade both link to Enrollment.",
+      "kicker": "Centre of the model",
+      "onScreen": "Headline \"Enrollment is the centre\". Enrollment (id, studentId, courseId, enrolledAt) in the accent colour, between Student (Aisha Khan) and Course (CS101). Attendance (enrollmentId, date, status PRESENT | LATE | ABSENT) and Grade (enrollmentId, assessment, score / maxScore) attach below it.",
+      "startMs": 45130,
+      "durationMs": 8760
+    },
+    {
+      "id": 7,
+      "narration": "Unique constraints in the database stop duplicates. A student can join a course only once, and there's only one attendance record per day.",
+      "kicker": "No duplicates",
+      "onScreen": "Headline \"The database blocks duplicates\". Left: Enrollment rows for Aisha Khan (CS101, CS201, BUS120); a second Aisha Khan / CS101 row bounces off in red. @@unique([studentId, courseId]); \"API answers 409: Student is already enrolled\". Right: Attendance for Aisha Khan, CS101 (2026-12-10 PRESENT, 2026-12-11 LATE); a second 2026-12-11 row bounces off. @@unique([enrollmentId, date]); \"One row per student, per course, per day\".",
+      "startMs": 54340,
+      "durationMs": 8240
+    },
+    {
+      "id": 8,
+      "narration": "Delete a student and all their records are deleted with them, by cascade. Delete a teacher and the course stays; its teacherId just becomes null.",
+      "kicker": "When you delete",
+      "onScreen": "Headline \"What a delete takes with it\". Left, \"Delete a student\": Student (Aisha Khan), Enrollment (3 rows), Attendance (63 rows) and Grade (9 rows) fade out in turn; onDelete: Cascade. Right, \"Delete a teacher\": Teacher (Sarah Mitchell) fades out; the course card \"CS101 · Introduction to Programming\" stays and its teacherId changes to null; onDelete: SetNull.",
+      "startMs": 63030,
+      "durationMs": 9160
+    },
+    {
+      "id": 9,
+      "narration": "The seed data has 6 teachers, 40 students, 8 courses and 141 enrollments. On top of that, there are 423 grades and about 3000 attendance records.",
+      "kicker": "In the seed data",
+      "onScreen": "Headline \"npm run db:seed\". Stat strip counting up: 6 teachers, 40 students, 8 courses, 141 enrollments; then 423 grades (3 assessments × 141 enrollments) and ≈3,000 attendance records (weekdays in the last 30 days; 2,961 today). Caption: \"Plus 1 admin. Demo logins: admin@ems.dev · teacher@ems.dev · student@ems.dev\".",
+      "startMs": 72640,
+      "durationMs": 12840
+    },
+    {
+      "id": 10,
+      "narration": "In the API, each module has 4 files: routes, controller, service and schema. Every module, from students to grades, follows this same pattern.",
+      "kicker": "4 files per module",
+      "onScreen": "Headline \"Every module, the same four files\". Folder tree server/src/modules/ (auth, dashboard, students, teachers, courses, enrollments, attendance, grades) with attendance/ expanded to its 4 files. Cards: routes.ts (URL, middleware, which controller), controller.ts (reads the request, sends the response), service.ts (business rules and Prisma calls), schema.ts (Zod: what a valid request looks like). Each module is then marked \"4 files\"; dashboard is marked \"3 files, read-only\".",
+      "startMs": 85930,
+      "durationMs": 10800
+    },
+    {
+      "id": 11,
+      "narration": "The controller reads the request and sends the response, and that's all. The business logic lives in the service, and the service goes to the database through Prisma.",
+      "kicker": "Each layer's job",
+      "onScreen": "Headline \"Controller, service, Prisma\". Stacked layers Routes → Controller → Service → Prisma → PostgreSQL, with notes: \"Knows HTTP. No business logic.\", \"Business rules live here.\", \"Typed queries to the database.\" A dot travels down through the layers and back up.",
+      "startMs": 97180,
+      "durationMs": 9160
+    },
+    {
+      "id": 12,
+      "narration": "Every request first goes through helmet, cors and logging. Then it passes authenticate, requireRole and validate before it reaches the controller.",
+      "kicker": "A request's journey",
+      "onScreen": "Headline \"What a request passes through\". Row 1, \"app.ts · every request\": helmet → cors → express.json → cookieParser → pino-http. Row 2, \"route · per endpoint\": authenticate → requireRole → validate → controller. A dot runs along the arrows and each stage lights up as it passes. Caption: \"Any step can stop the request. Only a clean request reaches the controller.\"",
+      "startMs": 106790,
+      "durationMs": 9440
+    },
+    {
+      "id": 13,
+      "narration": "All errors are handled by a single errorHandler. So an error response always has the same shape.",
+      "kicker": "One errorHandler",
+      "onScreen": "Headline \"Every error leaves the same way\". Sources validate (400), authenticate (401), requireRole · service (403) and service (404 · 409) feed into errorHandler, which produces { \"error\": { \"code\": \"VALIDATION_ERROR\", \"message\": \"Invalid request\", \"details\": [ … ] } }. Below: \"Success is always { \"data\": …, \"meta\": … }\".",
+      "startMs": 116680,
+      "durationMs": 6080
+    },
+    {
+      "id": 14,
+      "narration": "There are 31 endpoints in total, all under /api. You can open the Swagger docs at /api/docs.",
+      "kicker": "31 endpoints in total",
+      "onScreen": "Headline \"31 endpoints under /api\". A large 31 counting up, and bars per tag: Auth 4, Dashboard 1, Students 8, Teachers 6, Courses 6, Enrollments 2, Attendance 2, Grades 2. Chips: \"/api/docs · Swagger UI\" and \"/api/health\".",
+      "startMs": 123210,
+      "durationMs": 8640
+    },
+    {
+      "id": 15,
+      "narration": "At login, the password is compared with the bcrypt hash. If it matches, you get a JWT access token that's valid for 15 minutes.",
+      "kicker": "How login works",
+      "onScreen": "Headline \"Login: bcrypt, then a 15-minute token\". POST /api/auth/login { \"email\": \"teacher@ems.dev\", \"password\": \"••••••••\" } → bcrypt.compare (password vs passwordHash) → accessToken card (JWT with sub and role) with a 15:00 countdown. Caption: \"Wrong email or wrong password: the same 401, 'Invalid email or password'. Nobody can probe which emails exist.\"",
+      "startMs": 132300,
+      "durationMs": 8080
+    },
+    {
+      "id": 16,
+      "narration": "Along with that, login sets a refresh token, valid for 7 days, as an httpOnly cookie. JavaScript can't read that cookie.",
+      "kicker": "Refresh token cookie",
+      "onScreen": "Headline \"Refresh token: a 7-day httpOnly cookie\". Header lines appear top to bottom: Set-Cookie: refreshToken=eyJhbGciOiJIUzI1NiIs…, Max-Age=604800 (7 days), HttpOnly, SameSite=Lax, Path=/api/auth. Browser console: > document.cookie → \"\" (nothing). Caption: \"JavaScript cannot read it. The browser only sends it to /api/auth.\" Chip: \"Login is rate limited: 10 attempts per 15 minutes\".",
+      "startMs": 140830,
+      "durationMs": 8320
+    },
+    {
+      "id": 17,
+      "narration": "When the access token expires, the API returns a 401. The frontend then refreshes once and sends that request again.",
+      "kicker": "When the token expires",
+      "onScreen": "Headline \"Expired token: refresh once, retry\". Sequence diagram between Browser · Axios and API: GET /api/courses/:id → 401 \"Invalid or expired access token\" → POST /api/auth/refresh (cookie) → 200 { accessToken } → GET /api/courses/:id (retried) → 200 data. Note: \"Several 401s at once share one refresh call.\"",
+      "startMs": 149600,
+      "durationMs": 7600
+    },
+    {
+      "id": 18,
+      "narration": "The authenticate middleware verifies the token and picks up the user's role. requireRole ADMIN is just like Authorize Roles in ASP.NET.",
+      "kicker": "Role check",
+      "onScreen": "Headline \"authenticate, then requireRole\". Bar: \"authenticate verifies the JWT, then sets req.user = { id, role }\". Side by side: Express router.get('/', authenticate, requireRole('ADMIN'), controller.list) and ASP.NET Core [Authorize(Roles = \"Admin\")] [HttpGet] public IActionResult List(). Caption: \"Wrong role: 403. No token: 401.\"",
+      "startMs": 157650,
+      "durationMs": 10040
+    },
+    {
+      "id": 19,
+      "narration": "A role check alone isn't enough. If a teacher opens someone else's course, the service returns a 403.",
+      "kicker": "Role alone isn't enough",
+      "onScreen": "Headline \"Owning the course matters too\". Sarah Mitchell (TEACHER, teaches CS101, CS201) sends PUT /api/courses/:id/attendance to MATH110 · Calculus I (taught by David Okafor). \"Role is TEACHER: passes\", \"Teaches this course: fails\". Red box: 403 FORBIDDEN, \"You do not teach this course\". Source: courses.service.ts · assertTeachesCourse().",
+      "startMs": 168140,
+      "durationMs": 6400
+    },
+    {
+      "id": 20,
+      "narration": "To take attendance, the teacher picks a date and marks each student Present, Late or Absent.",
+      "kicker": "Taking attendance",
+      "onScreen": "Headline \"Pick a date, mark each student\". Attendance sheet \"Attendance · Introduction to Programming\", CS101 · 20 students, with the date 11 Dec 2026, \"Mark everyone present\" and \"Save attendance\". Six real students (Aisha Khan, Arjun Nguyen, Connor Garcia, Daniel Kim, Elena Rossi, Ethan Iyer) switch to Present; Connor Garcia then changes to Late and Daniel Kim to Absent.",
+      "startMs": 174990,
+      "durationMs": 6760
+    },
+    {
+      "id": 21,
+      "narration": "On save, the whole class goes as a single PUT request. If a student who isn't enrolled in the course is in there, you get a 400.",
+      "kicker": "One PUT request",
+      "onScreen": "Headline \"Save sends the whole class at once\". PUT /api/courses/:courseId/attendance with { \"date\": \"2026-12-11\", \"records\": [ { \"studentId\", \"status\": \"PRESENT\" }, { … \"LATE\" }, … 18 more ] } → attendance.service → { \"data\": { \"saved\": 20 } }. Red bar: 400, a student not enrolled in the course is in the list: \"Some students are not enrolled in this course\".",
+      "startMs": 182200,
+      "durationMs": 7760
+    },
+    {
+      "id": 22,
+      "narration": "The service upserts all the rows in one Prisma transaction. Save the same date again and there's no duplicate; the old record just gets updated.",
+      "kicker": "Upsert in one transaction",
+      "onScreen": "Headline \"Saved together, never duplicated\". Code from attendance.service.ts: prisma.$transaction(records.map(… prisma.attendance.upsert({ where: { enrollmentId_date }, create, update }))). Beside it, CS101 · 2026-12-11: Aisha Khan PRESENT → ABSENT on the second save. \"1st save: 20 rows created\", \"2nd save: the same 20 rows, updated\", \"Rows for this date: 20, not 40\".",
+      "startMs": 190410,
+      "durationMs": 8560
+    },
+    {
+      "id": 23,
+      "narration": "The attendance percentage is present plus late, divided by the total. Even when a student is late, it counts as attended.",
+      "kicker": "Late counts as attended",
+      "onScreen": "Headline \"(PRESENT + LATE) ÷ total\". Aisha Khan · CS101 · 21 class days as 21 tiles: 17 P, 1 L, 3 A. Bracket: \"17 present + 1 late = 18 attended\", \"3 absent\". Large result \"18 ÷ 21 = 85.7%\". Caption: \"Rounded to one decimal, in utils/stats.ts.\"",
+      "startMs": 199420,
+      "durationMs": 7680
+    },
+    {
+      "id": 24,
+      "narration": "The seed has 3 assessments: Assignment 1 out of 20, Quiz 1 out of 10, and the Midterm out of 100. If a score is higher than the max score, you get a 400.",
+      "kicker": "Three assessments",
+      "onScreen": "Headline \"Each assessment has a max score\". Cards: Assignment 1 / 20, Quiz 1 / 10, Midterm / 100. Then Quiz 1 · Aisha Khan: 12 / 10 shakes and turns red, with \"400 VALIDATION_ERROR: A score cannot be higher than the max score\". Caption: \"grades.schema.ts · checked by Zod before the service runs\".",
+      "startMs": 207550,
+      "durationMs": 10240
+    },
+    {
+      "id": 25,
+      "narration": "In the gradebook, only the column for the selected assessment is editable. Saving grades is an upsert too, just like attendance.",
+      "kicker": "The gradebook",
+      "onScreen": "Headline \"Pick an assessment, edit one column\". CS101 gradebook for five real students with Assignment 1 / 20, Quiz 1 / 10, Midterm / 100. The Assignment 1 column is tinted and becomes input fields; the other columns dim. Chip: \"PUT /api/courses/:courseId/grades · upsert on (enrollmentId, assessment)\".",
+      "startMs": 218240,
+      "durationMs": 6960
+    },
+    {
+      "id": 26,
+      "narration": "Each grade's percentage is the score divided by the max score. The course average and the overall average are simple averages, not weighted by credits.",
+      "kicker": "How averages work",
+      "onScreen": "Headline \"score ÷ maxScore, then plain averages\". Aisha Khan · CS101: Assignment 1 16 / 20 = 80.0%, Quiz 1 8 / 10 = 80.0%, Midterm 80.5 / 100 = 80.5% → Course average 80.2%. All her courses: CS101, CS201, BUS120 with their percentages and credits (4, 4, 3) → Overall average 80.5%. Caption: \"Mean of all 9 percentages. Credits are not used: a decision written down in NOTES.md.\"",
+      "startMs": 225650,
+      "durationMs": 8520
+    },
+    {
+      "id": 27,
+      "narration": "On the frontend, each feature has its own folder with api.ts, pages and forms. Data comes in through TanStack Query, and after a save the table refreshes by itself.",
+      "kicker": "One folder per feature",
+      "onScreen": "Headline \"Frontend: one folder per feature\". Tree client/src/features/ (auth, dashboard, students, teachers, courses, attendance, grades, student-portal) with students/ expanded: api.ts, StudentsPage.tsx, StudentFormDialog.tsx, StudentDetailsDialog.tsx, schema.ts. Cards: useQuery(['students', params]) and onSuccess: invalidateQueries(['students']). A student table refreshes and the toast \"Saved changes to Aisha Khan\" appears.",
+      "startMs": 234620,
+      "durationMs": 11440
+    },
+    {
+      "id": 28,
+      "narration": "Every API call goes through a single Axios instance in lib/api.ts. The access token lives only in memory; it's never put in localStorage.",
+      "kicker": "One Axios instance",
+      "onScreen": "Headline \"Every call goes through lib/api.ts\". StudentsPage, AttendancePage, GradebookPage and MyCoursesPage funnel into lib/api.ts (axios.create({ withCredentials: true }), adds Authorization: Bearer …) → Express API. Below: \"let accessToken: in memory. Gone on reload, refreshed from the cookie.\" and \"localStorage\" crossed out: \"Not used for tokens\".",
+      "startMs": 246510,
+      "durationMs": 10160
+    },
+    {
+      "id": 29,
+      "narration": "Each role's pages sit inside a ProtectedRoute, and the wrong role gets sent back to its own home page. But the real security is always on the server.",
+      "kicker": "If the role is wrong",
+      "onScreen": "Headline \"Wrong role? Back to your own home\". Address bar, logged in as a student: localhost:5173/admin/students snaps to /student. App.tsx: ProtectedRoute role=\"ADMIN\" / \"TEACHER\" / \"STUDENT\" with their paths; wrong role → <Navigate to={HOME_BY_ROLE[user.role]} />. Box: \"The server still checks: authenticate, requireRole, ownership in services\". Caption: \"The redirect is only for comfort. Hiding a page is not security.\"",
+      "startMs": 257120,
+      "durationMs": 9280
+    },
+    {
+      "id": 30,
+      "narration": "The first level of testing is 32 API tests with Jest and Supertest. They run on a separate database called ems_test.",
+      "kicker": "Testing, level one",
+      "onScreen": "Headline \"32 API integration tests\". Terminal: $ npm test; migrate deploy + seed on ems_test; PASS tests/auth.test.ts (11 tests); PASS tests/courses.test.ts (21 tests); Tests: 32 passed, 32 total. A large 32, \"Jest + Supertest\". Bar: \"ems_test: a separate database. Tests never touch the dev data.\"",
+      "startMs": 266850,
+      "durationMs": 9440
+    },
+    {
+      "id": 31,
+      "narration": "There are 16 end-to-end tests with Playwright in real Chrome, which go as far as saving attendance, reloading and checking it. There's also a smoke script with 35 checks against the running server.",
+      "kicker": "Testing in a real browser",
+      "onScreen": "Headline \"16 end-to-end tests in real Chrome\". Checklist from teacher-student.spec.ts ticking off: log in as teacher@ems.dev; open Introduction to Programming, take attendance; pick 15 Jan 2026, mark everyone present; set Aisha Khan to Absent, save; reload: Absent comes back from the API; change to Late, save again: updated, not duplicated. Counters: 16 / 16 (Playwright · auth 6, admin 4, teacher-student 6) and 35 / 35 (npm run smoke · against the running server).",
+      "startMs": 276740,
+      "durationMs": 12320
+    },
+    {
+      "id": 32,
+      "narration": "In short: 7 tables, Enrollment at the centre, controller and service layers, JWT and roles, and upsert. Remember that much and you can explain this system confidently in the interview.",
+      "kicker": "In short",
+      "onScreen": "Headline \"Five things to remember\": 1. 7 tables, Enrollment at the centre. 2. routes → controller → service → Prisma. 3. 15-minute JWT, 7-day refresh cookie, roles and ownership. 4. Attendance and grades saved with upsert. 5. 32 API tests · 16 E2E tests · 35 smoke checks. Then a fade to the EMS title card.",
+      "startMs": 289510,
+      "durationMs": 12400
+    }
+  ]
+}

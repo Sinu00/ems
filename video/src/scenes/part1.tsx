@@ -23,11 +23,11 @@ import {
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
 // 1. Title. Fully visible on frame 0 (it is the poster image); only the screenshot and caption animate in.
-export const S01: React.FC<SceneProps> = ({ dur }) => {
+export const S01: React.FC<SceneProps> = ({ dur, kicker }) => {
   return (
     <Fill>
       <Abs x={PAD_X} y={300} w={900}>
-        <div style={{ fontFamily: font.malayalam, fontSize: 40, fontWeight: 500, color: color.accent }}>ഇതാണ് EMS</div>
+        <div style={{ fontFamily: font.malayalam, fontSize: 40, fontWeight: 500, color: color.accent }}>{kicker}</div>
         <div style={{ fontFamily: font.sans, fontSize: 230, fontWeight: 700, letterSpacing: '-0.05em', color: color.text, lineHeight: 1.05 }}>EMS</div>
         <div style={{ fontFamily: font.sans, fontSize: 52, fontWeight: 450, color: color.muted, height: 70, marginTop: 6 }}>Education Management System</div>
         <Reveal at={at(dur, 0.55)}>
@@ -46,11 +46,11 @@ const ROLES = [
   { role: 'Student', items: ['Overview', 'Attendance', 'Grades'], duty: 'Sees their own records', shot: 'screens/13-student-overview.png', when: 0.74 },
 ];
 
-export const S02: React.FC<SceneProps> = ({ dur }) => {
+export const S02: React.FC<SceneProps> = ({ dur, kicker }) => {
   const frame = useCurrentFrame();
   return (
     <Fill>
-      <Header kicker="മൂന്ന് roles" title="Three roles, three sidebars" />
+      <Header kicker={kicker} title="Three roles, three sidebars" />
       {ROLES.map((r, i) => {
         const x = PAD_X + i * 560;
         const start = at(dur, r.when);
@@ -96,7 +96,7 @@ export const S02: React.FC<SceneProps> = ({ dur }) => {
 };
 
 // 3. Stack
-export const S03: React.FC<SceneProps> = ({ dur }) => {
+export const S03: React.FC<SceneProps> = ({ dur, kicker }) => {
   const api = at(dur, 0.04);
   const db = at(dur, 0.36);
   const client = at(dur, 0.58);
@@ -115,7 +115,7 @@ export const S03: React.FC<SceneProps> = ({ dur }) => {
   );
   return (
     <Fill>
-      <Header kicker="ഉപയോഗിച്ച stack" title="Three parts, all TypeScript" />
+      <Header kicker={kicker} title="Three parts, all TypeScript" />
       {card(140, client, 'React app', 'client/', ['React 19 + Vite', 'shadcn/ui, Tailwind', 'TanStack Query'])}
       {card(740, api, 'Express API', 'server/', ['Node + Express 5', 'TypeScript, Zod', 'JWT auth, pino logs'], 'accent')}
       {card(1340, db, 'PostgreSQL', 'Docker, port 5433', ['Prisma ORM', '7 tables', '1 migration'])}
@@ -153,11 +153,11 @@ const ER: Array<{ name: string; x: number; y: number }> = [
   { name: 'Grade', x: 610, y: 810 },
 ];
 
-export const S04: React.FC<SceneProps> = ({ dur }) => {
+export const S04: React.FC<SceneProps> = ({ dur, kicker }) => {
   const t = (i: number) => at(dur, 0.28 + i * 0.075);
   return (
     <Fill>
-      <Header kicker="ആകെ 7 tables" title="Seven tables" />
+      <Header kicker={kicker} title="Seven tables" />
       {ER.map((b, i) => (
         <Box key={b.name} x={b.x} y={b.y} w={ER_W} h={ER_H} at={t(i)} tone={b.name === 'Enrollment' ? 'accent' : 'default'}>
           <BoxText title={b.name} size={32} align="center" tone={b.name === 'Enrollment' ? 'accent' : 'text'} />
@@ -178,9 +178,9 @@ export const S04: React.FC<SceneProps> = ({ dur }) => {
 };
 
 // 5. User holds the login
-export const S05: React.FC<SceneProps> = ({ dur }) => (
+export const S05: React.FC<SceneProps> = ({ dur, kicker }) => (
   <Fill>
-    <Header kicker="Login details User table-ൽ" title="User holds the login" />
+    <Header kicker={kicker} title="User holds the login" />
     <TableCard
       x={140}
       y={300}
@@ -228,9 +228,9 @@ export const S05: React.FC<SceneProps> = ({ dur }) => (
 );
 
 // 6. Enrollment is the centre
-export const S06: React.FC<SceneProps> = ({ dur }) => (
+export const S06: React.FC<SceneProps> = ({ dur, kicker }) => (
   <Fill>
-    <Header kicker="ഈ model-ന്റെ center" title="Enrollment is the centre" />
+    <Header kicker={kicker} title="Enrollment is the centre" />
     <TableCard
       x={760}
       y={320}
@@ -319,7 +319,7 @@ const GridRow: React.FC<{ cells: Cell[]; x: number; y: number; at: number; heade
   );
 };
 
-export const S07: React.FC<SceneProps> = ({ dur }) => {
+export const S07: React.FC<SceneProps> = ({ dur, kicker }) => {
   const l = at(dur, 0.05);
   const lDup = at(dur, 0.3);
   const r = at(dur, 0.52);
@@ -335,7 +335,7 @@ export const S07: React.FC<SceneProps> = ({ dur }) => {
   ];
   return (
     <Fill>
-      <Header kicker="Duplicates ഇല്ല" title="The database blocks duplicates" />
+      <Header kicker={kicker} title="The database blocks duplicates" />
       <Reveal at={l} style={{ position: 'absolute', left: 140, top: 300 }}>
         <Label size={30} tone="text" weight={600}>
           Enrollment
@@ -383,7 +383,7 @@ const Fading: React.FC<{ x: number; y: number; w: number; h: number; at: number;
   );
 };
 
-export const S08: React.FC<SceneProps> = ({ dur }) => {
+export const S08: React.FC<SceneProps> = ({ dur, kicker }) => {
   const frame = useCurrentFrame();
   const cascade = at(dur, 0.22);
   const right = at(dur, 0.55);
@@ -392,7 +392,7 @@ export const S08: React.FC<SceneProps> = ({ dur }) => {
   const valueFlash = progress(frame, nulling, 10);
   return (
     <Fill>
-      <Header kicker="Delete ചെയ്താൽ" title="What a delete takes with it" />
+      <Header kicker={kicker} title="What a delete takes with it" />
       <Reveal at={0} style={{ position: 'absolute', left: 140, top: 300 }}>
         <Label size={28} tone="text" weight={600}>
           Delete a student
@@ -442,7 +442,7 @@ const Stat: React.FC<{ value: number; label: string; at: number; prefix?: string
   </Reveal>
 );
 
-export const S09: React.FC<SceneProps> = ({ dur }) => {
+export const S09: React.FC<SceneProps> = ({ dur, kicker }) => {
   const top = [
     { v: 6, l: 'teachers', t: 0.04 },
     { v: 40, l: 'students', t: 0.12 },
@@ -451,7 +451,7 @@ export const S09: React.FC<SceneProps> = ({ dur }) => {
   ];
   return (
     <Fill>
-      <Header kicker="Seed data-യിൽ" title="npm run db:seed" />
+      <Header kicker={kicker} title="npm run db:seed" />
       <Box x={140} y={300} w={1640} h={230} at={0} style={{ padding: 0 }}>
         <div style={{ display: 'flex', height: '100%' }}>
           {top.map((s, i) => (
