@@ -3,7 +3,8 @@
   "private": true,
   "description": "EMS: Education Management System",
   "workspaces": [
-    "server"
+    "server",
+    "client"
   ],
   "scripts": {
     "dev": "npm run dev -w server",
@@ -16,5 +17,9 @@
     "db:studio": "npm run db:studio -w server",
     "test": "npm test -w server",
     "smoke": "npm run smoke -w server"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "concurrently": "^10.1.0"
   }
 }
