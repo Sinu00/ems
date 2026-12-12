@@ -84,7 +84,7 @@ export function DataTable<T>({
         {toolbar}
       </div>
 
-      <div className="rounded-lg border">
+      <div className="overflow-hidden rounded-3xl border bg-card shadow-card">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (

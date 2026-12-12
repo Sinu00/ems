@@ -71,7 +71,7 @@ function ChartTooltipContent({
   if (!active || !payload?.length) return null;
 
   return (
-    <div className="grid min-w-32 gap-1.5 rounded-md border bg-background px-2.5 py-1.5 text-xs shadow-md">
+    <div className="grid min-w-32 gap-1.5 rounded-2xl border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-lg">
       <div className="font-medium">{label}</div>
       {payload.map((item) => {
         const key = String(item.dataKey ?? item.name);

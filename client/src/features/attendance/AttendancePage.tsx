@@ -16,9 +16,9 @@ import { useCourse } from '@/features/courses/api';
 import { useAttendanceSheet, useSaveAttendance } from './api';
 
 const STATUS_OPTIONS: { value: AttendanceStatus; label: string; activeClass: string }[] = [
-  { value: 'PRESENT', label: 'Present', activeClass: 'bg-success/15 text-success border-success/40' },
-  { value: 'LATE', label: 'Late', activeClass: 'bg-warning/15 text-warning border-warning/40' },
-  { value: 'ABSENT', label: 'Absent', activeClass: 'bg-destructive/15 text-destructive border-destructive/40' },
+  { value: 'PRESENT', label: 'Present', activeClass: 'bg-success text-success-foreground border-transparent hover:text-success-foreground' },
+  { value: 'LATE', label: 'Late', activeClass: 'bg-warning text-warning-foreground border-transparent hover:text-warning-foreground' },
+  { value: 'ABSENT', label: 'Absent', activeClass: 'bg-destructive text-destructive-foreground border-transparent hover:text-destructive-foreground' },
 ];
 
 export function AttendancePage() {
@@ -73,7 +73,7 @@ export function AttendancePage() {
         <h1 className="text-xl font-semibold tracking-tight">Attendance{course ? ` · ${course.title}` : ''}</h1>
       </div>
 
-      <div className="mb-4 flex flex-wrap items-end gap-3 rounded-lg border bg-muted/40 p-3">
+      <div className="mb-4 flex flex-wrap items-end gap-3 rounded-3xl border bg-card p-4 shadow-card">
         <div className="grid gap-1.5">
           <Label htmlFor="attendance-date">Date</Label>
           <Input
@@ -120,7 +120,7 @@ export function AttendancePage() {
       ) : records.length === 0 ? (
         <EmptyState icon={Users} title="No students in this course yet" />
       ) : (
-        <div className="rounded-lg border">
+        <div className="overflow-hidden rounded-3xl border bg-card shadow-card">
           <Table>
             <TableHeader>
               <TableRow className="hover:bg-transparent">
@@ -146,7 +146,7 @@ export function AttendancePage() {
                             aria-checked={active}
                             onClick={() => setStatuses((current) => ({ ...current, [record.studentId]: option.value }))}
                             className={cn(
-                              'h-7 rounded-md border px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground',
+                              'h-7 rounded-full border px-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground',
                               active && option.activeClass,
                             )}
                           >

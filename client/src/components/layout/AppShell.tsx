@@ -20,7 +20,7 @@ export function AppShell() {
       <Sidebar collapsed={collapsed} />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar onToggleSidebar={() => setCollapsed((c) => !c)} />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8">
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 md:px-8">
           <Outlet />
         </main>
       </div>

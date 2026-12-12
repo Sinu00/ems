@@ -23,7 +23,7 @@ export function StudentGradesPage() {
 
       {data?.courses.length === 0 && <EmptyState icon={NotebookPen} title="No grades yet" />}
 
-      <div className="rounded-lg border">
+      <div className="overflow-hidden rounded-3xl border bg-card shadow-card">
         <Table>
           <TableHeader>
             <TableRow className="hover:bg-transparent">

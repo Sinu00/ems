@@ -105,7 +105,7 @@ export function GradebookPage() {
         <h1 className="text-xl font-semibold tracking-tight">Gradebook{course ? ` · ${course.title}` : ''}</h1>
       </div>
 
-      <div className="mb-4 flex flex-wrap items-end gap-3 rounded-lg border bg-muted/40 p-3">
+      <div className="mb-4 flex flex-wrap items-end gap-3 rounded-3xl border bg-card p-4 shadow-card">
         <div className="grid gap-1.5">
           <Label htmlFor="assessment">Assessment</Label>
           <Select value={selected} onValueChange={setSelected}>
@@ -159,7 +159,7 @@ export function GradebookPage() {
       ) : students.length === 0 ? (
         <EmptyState icon={Users} title="No students in this course yet" />
       ) : (
-        <div className="rounded-lg border">
+        <div className="overflow-hidden rounded-3xl border bg-card shadow-card">
           <Table>
             <TableHeader>
               <TableRow className="hover:bg-transparent">

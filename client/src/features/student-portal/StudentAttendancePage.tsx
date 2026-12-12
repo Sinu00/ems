@@ -38,7 +38,7 @@ export function StudentAttendancePage() {
       ) : data?.courses.length === 0 ? (
         <EmptyState icon={CalendarCheck} title="No courses, so no attendance yet" />
       ) : (
-        <div className="rounded-lg border">
+        <div className="overflow-hidden rounded-3xl border bg-card shadow-card">
           <Table>
             <TableHeader>
               <TableRow className="hover:bg-transparent">
@@ -101,7 +101,7 @@ export function StudentAttendancePage() {
         {!isLoading && history.length === 0 ? (
           <p className="text-sm text-muted-foreground">No attendance recorded yet.</p>
         ) : (
-          <div className="rounded-lg border">
+          <div className="overflow-hidden rounded-3xl border bg-card shadow-card">
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent">

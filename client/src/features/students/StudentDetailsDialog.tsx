@@ -41,7 +41,7 @@ export function StudentDetailsDialog({ studentId, onClose }: { studentId: string
               {student.enrollments.length === 0 ? (
                 <p className="text-sm text-muted-foreground">Not enrolled in any course yet.</p>
               ) : (
-                <ul className="divide-y rounded-md border text-sm">
+                <ul className="divide-y rounded-2xl border text-sm">
                   {student.enrollments.map((enrollment) => (
                     <li key={enrollment.enrollmentId} className="flex items-center gap-3 px-3 py-2">
                       <span className="w-16 font-mono text-xs text-muted-foreground">{enrollment.course.code}</span>

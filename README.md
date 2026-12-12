@@ -446,8 +446,11 @@ ems/
 | Student | `/student/grades` | Grades per course |
 
 ### Design guidelines
-- **Neutral zinc palette** with one restrained accent colour. No purple gradients, glows or emoji headings.
-- **Inter** font, tight type scale, generous whitespace, 1px borders, small radius.
+- **Near-black and ink.** Surfaces are near-black (dark) or warm off-white (light); data is drawn in ink. No gradients, glows or emoji headings.
+- **Three bright colours, status only:** green = present / on track, yellow = late / needs attention, red-orange = absent / at risk. They always come with a word or number, never colour alone.
+- **Large soft cards** (rounded-3xl, 1px border, soft shadow), **pill-shaped controls** and round ↗ icon buttons.
+- A **diagonal hatch** marks the unfilled part of a scale: column tracks, progress bars, gauges, the area under the trend line.
+- **Inter** at a light weight for big figures ("80.5 /100"), with the unit set smaller and muted.
 - Collapsible **sidebar** + **top bar** (breadcrumbs, theme toggle, user menu).
 - Real **data tables**: search, sort, pagination, row action menus.
 - **Loading skeletons**, **empty states** and **toasts** everywhere data changes.

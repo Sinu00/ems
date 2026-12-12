@@ -19,7 +19,7 @@ export function RosterDialog({ course, onClose }: { course: TeacherCourse | null
         {isLoading ? (
           <Skeleton className="h-48 w-full" />
         ) : (
-          <ol className="divide-y rounded-md border text-sm">
+          <ol className="divide-y rounded-2xl border text-sm">
             {roster?.map((entry, index) => (
               <li key={entry.enrollmentId} className="flex items-center gap-3 px-3 py-2">
                 <span className="w-5 text-right text-xs text-muted-foreground tabular-nums">{index + 1}</span>

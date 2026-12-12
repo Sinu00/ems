@@ -37,7 +37,7 @@ export function TeacherDetailsDialog({ teacherId, onClose }: { teacherId: string
               {teacher.courses.length === 0 ? (
                 <p className="text-sm text-muted-foreground">No courses assigned. Assign one from the Courses page.</p>
               ) : (
-                <ul className="divide-y rounded-md border text-sm">
+                <ul className="divide-y rounded-2xl border text-sm">
                   {teacher.courses.map((course) => (
                     <li key={course.id} className="flex items-center gap-3 px-3 py-2">
                       <span className="w-16 font-mono text-xs text-muted-foreground">{course.code}</span>

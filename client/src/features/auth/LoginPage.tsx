@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { toast } from 'sonner';
-import { GraduationCap, Loader2 } from 'lucide-react';
+import { BookOpen, GraduationCap, LayoutDashboard, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { FormField } from '@/components/FormField';
@@ -22,6 +22,12 @@ const DEMO_ACCOUNTS = [
   { role: 'Admin', email: 'admin@ems.dev', password: 'Admin@123' },
   { role: 'Teacher', email: 'teacher@ems.dev', password: 'Teacher@123' },
   { role: 'Student', email: 'student@ems.dev', password: 'Student@123' },
+];
+
+const LOGIN_ROLES = [
+  { title: 'Office staff', text: 'Students, teachers, courses and enrollments.', icon: LayoutDashboard },
+  { title: 'Teachers', text: 'Rosters, daily attendance and the gradebook.', icon: BookOpen },
+  { title: 'Students', text: 'Your courses, attendance record and grades.', icon: GraduationCap },
 ];
 
 export function LoginPage() {
@@ -59,34 +65,56 @@ export function LoginPage() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <div className="hidden flex-col justify-between bg-zinc-950 p-10 text-zinc-50 lg:flex">
-        <div className="flex items-center gap-2 text-sm font-semibold">
-          <div className="flex size-7 items-center justify-center rounded-md bg-zinc-50 text-zinc-950">
+      {/* Always dark: the .dark class swaps in the dark tokens for this panel only. */}
+      <div className="dark hidden flex-col justify-between gap-10 bg-background p-10 text-foreground lg:flex">
+        <div className="flex items-center gap-2.5 text-sm font-semibold">
+          <div className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-knob">
             <GraduationCap className="size-4" />
           </div>
           EMS
         </div>
-        <dl className="max-w-sm space-y-4 text-sm">
-          <div>
-            <dt className="font-medium">Office staff</dt>
-            <dd className="text-zinc-400">Students, teachers, courses and enrollments.</dd>
+
+        <div className="max-w-lg space-y-8">
+          <p className="text-4xl leading-tight tracking-[-0.03em] text-foreground/90">
+            The school day, from the register to the report card.
+          </p>
+
+          {/* Decorative only: shapes in the dashboard's style, no data. */}
+          <div aria-hidden className="grid h-32 grid-cols-4 gap-3">
+            {[
+              { height: '45%', fill: 'bg-destructive' },
+              { height: '85%', fill: 'bg-warning' },
+              { height: '58%', fill: 'bg-primary' },
+              { height: '12%', fill: 'bg-success' },
+            ].map((column) => (
+              <div key={column.fill} className="hatch relative overflow-hidden rounded-2xl bg-muted/50">
+                <div className={`absolute inset-x-0 bottom-0 rounded-2xl ${column.fill}`} style={{ height: column.height }} />
+              </div>
+            ))}
           </div>
-          <div>
-            <dt className="font-medium">Teachers</dt>
-            <dd className="text-zinc-400">Rosters, daily attendance and the gradebook.</dd>
-          </div>
-          <div>
-            <dt className="font-medium">Students</dt>
-            <dd className="text-zinc-400">Your courses, attendance record and grades.</dd>
-          </div>
-        </dl>
-        <p className="text-xs text-zinc-500">Trouble logging in? Ask the school office to reset your password.</p>
+
+          <dl className="grid gap-3">
+            {LOGIN_ROLES.map((role) => (
+              <div key={role.title} className="flex items-center gap-4 rounded-3xl border bg-card p-4 shadow-card">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-card-raised shadow-knob">
+                  <role.icon className="size-[18px]" aria-hidden />
+                </div>
+                <div>
+                  <dt className="text-sm">{role.title}</dt>
+                  <dd className="text-sm text-muted-foreground">{role.text}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <p className="text-xs text-muted-foreground">Trouble logging in? Ask the school office to reset your password.</p>
       </div>
 
       <div className="flex items-center justify-center p-6">
         <div className="w-full max-w-sm space-y-6">
           <div className="space-y-1">
-            <h1 className="text-2xl font-semibold tracking-tight">Log in</h1>
+            <h1 className="text-[32px] leading-tight font-normal tracking-[-0.03em]">Log in</h1>
             <p className="text-sm text-muted-foreground">Use your school email address.</p>
           </div>
 
@@ -109,7 +137,7 @@ export function LoginPage() {
                 {...register('password')}
               />
             </FormField>
-            <Button type="submit" className="w-full" disabled={submitting}>
+            <Button type="submit" size="lg" className="w-full" disabled={submitting}>
               {submitting && <Loader2 className="animate-spin" />}
               Log in
             </Button>

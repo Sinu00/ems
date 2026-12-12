@@ -64,7 +64,7 @@ export function EnrollDialog({ open, onOpenChange, courseId, courseCode, enrolle
           />
         </div>
 
-        <ul className="divide-y rounded-md border" aria-label="Search results">
+        <ul className="divide-y rounded-2xl border" aria-label="Search results">
           {isLoading &&
             Array.from({ length: 4 }).map((_, index) => (
               <li key={index} className="px-3 py-2.5">

@@ -52,7 +52,7 @@ export function CoursesPage() {
         row.original.teacher ? (
           row.original.teacher.name
         ) : (
-          <span className="text-warning">Unassigned</span>
+          <span className="inline-flex items-center gap-1.5 text-muted-foreground"><span className="size-1.5 rounded-full bg-warning" aria-hidden />Unassigned</span>
         ),
     },
     { id: 'credits', header: 'Credits', cell: ({ row }) => <span className="tabular-nums">{row.original.credits}</span> },
