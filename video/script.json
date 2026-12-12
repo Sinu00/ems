@@ -1,0 +1,197 @@
+{
+  "title": "EMS: ഈ system എങ്ങനെയാണ് build ചെയ്തിരിക്കുന്നത്",
+  "segments": [
+    {
+      "id": 1,
+      "narration": "ഇതാണ് EMS, ഒരു college-ന് വേണ്ടിയുള്ള Education Management System. ഇത് എങ്ങനെയാണ് build ചെയ്തത് എന്ന് simple ആയി നോക്കാം.",
+      "onScreen": "Title card: EMS · Education Management System. Behind it, the login screen (docs/screenshots/01-login.png).",
+      "visual": "Title types in letter by letter, then the login screenshot rises softly behind it."
+    },
+    {
+      "id": 2,
+      "narration": "മൂന്ന് roles ആണ് ഉള്ളത്. Admin എല്ലാം manage ചെയ്യും, Teacher attendance-ഉം grades-ഉം enter ചെയ്യും, Student അത് കാണും.",
+      "onScreen": "Three columns: Admin (Dashboard / Students / Teachers / Courses), Teacher (My courses), Student (Overview / Attendance / Grades), each with its screenshot: 03-admin-students.png, 11-teacher-attendance.png, 13-student-overview.png.",
+      "visual": "Three sidebars slide in one after another, and each role's screenshot fans out beside it as the role is named."
+    },
+    {
+      "id": 3,
+      "narration": "Backend Node-ഉം Express 5-ഉം TypeScript-ഉം ആണ്, database PostgreSQL ആണ്. Frontend React-ഉം Vite-ഉം shadcn/ui-ഉം വെച്ചാണ്.",
+      "onScreen": "Stack diagram: React SPA (client/) → Express API (server/) → PostgreSQL in Docker. Labels: TypeScript, Prisma, Zod, TanStack Query.",
+      "visual": "Three boxes draw left to right, with arrows growing between them."
+    },
+    {
+      "id": 4,
+      "narration": "Database-ൽ ആകെ 7 tables ആണ്: User, Student, Teacher, Course, Enrollment, Attendance, Grade.",
+      "onScreen": "ER diagram with the seven tables from server/prisma/schema.prisma.",
+      "visual": "Each table box pops in as its name is spoken, then relation lines connect them."
+    },
+    {
+      "id": 5,
+      "narration": "Login details User table-ൽ ആണ്: email, password hash, role. Student-ഉം Teacher-ഉം ആ User-ന്റെ profile tables മാത്രമാണ്.",
+      "onScreen": "User: id, email, passwordHash, name, role (ADMIN | TEACHER | STUDENT). One-to-one lines to Student (rollNumber, yearOfStudy) and Teacher (employeeId, department).",
+      "visual": "User box zooms in, then two thin lines extend to Student and Teacher."
+    },
+    {
+      "id": 6,
+      "narration": "ഈ model-ന്റെ center Enrollment ആണ്, ഒരു student ഒരു course-ൽ ചേർന്നതിന്റെ record. Attendance-ഉം Grade-ഉം Enrollment-ലേക്കാണ് link ചെയ്യുന്നത്.",
+      "onScreen": "Enrollment (studentId, courseId) in the middle. Attendance (enrollmentId, date, status) and Grade (enrollmentId, assessment, score, maxScore) hang off it.",
+      "visual": "Enrollment moves to the centre and glows in the accent colour; Attendance and Grade attach below it."
+    },
+    {
+      "id": 7,
+      "narration": "Duplicates തടയുന്നത് database-ലെ unique constraints ആണ്. ഒരു student ഒരു course-ൽ ഒരു തവണ മാത്രം, ഒരു ദിവസം ഒരു attendance മാത്രം.",
+      "onScreen": "@@unique([studentId, courseId]) on Enrollment, @@unique([enrollmentId, date]) on Attendance, @@unique([enrollmentId, assessment]) on Grade.",
+      "visual": "A second identical row tries to slide into the table and bounces off with a red flash."
+    },
+    {
+      "id": 8,
+      "narration": "Student-നെ delete ചെയ്താൽ അവരുടെ records എല്ലാം cascade ആയി delete ആകും. Teacher-നെ delete ചെയ്താൽ course നിൽക്കും, teacherId null ആകും.",
+      "onScreen": "Left: Student deleted, Enrollment → Attendance → Grade rows fade out (onDelete: Cascade). Right: Teacher deleted, Course stays with teacherId = null (onDelete: SetNull).",
+      "visual": "Split screen: a chain of rows dissolving on the left, a course card losing only its teacher label on the right."
+    },
+    {
+      "id": 9,
+      "narration": "Seed data-യിൽ 6 teachers, 40 students, 8 courses, 141 enrollments ഉണ്ട്. അതിന്റെ കൂടെ 423 grades-ഉം ഏകദേശം 3000 attendance records-ഉം ഉണ്ട്.",
+      "onScreen": "npm run db:seed. Counters: 1 admin · 6 teachers · 40 students · 8 courses · 141 enrollments · 423 grades · ~3,000 attendance records (weekdays in the last 30 days; 2,961 in the current dev DB).",
+      "visual": "Numbers count up from zero in a single divided stat strip."
+    },
+    {
+      "id": 10,
+      "narration": "API-യിൽ ഓരോ module-നും 4 files ആണ്: routes, controller, service, schema. Students മുതൽ grades വരെ എല്ലാ module-ഉം ഇതേ pattern ആണ്.",
+      "onScreen": "server/src/modules/attendance/: attendance.routes.ts, attendance.controller.ts, attendance.service.ts, attendance.schema.ts. The other seven module folders beside it.",
+      "visual": "The folder tree expands, and the same four file names light up in every module folder."
+    },
+    {
+      "id": 11,
+      "narration": "Controller request വായിച്ച് response അയക്കും, അത്ര മാത്രം. Business logic service-ൽ ആണ്, service Prisma വഴിയാണ് database-ലേക്ക് പോകുന്നത്.",
+      "onScreen": "Layers: Routes → Controller (knows HTTP) → Service (business rules) → Prisma (data access) → PostgreSQL.",
+      "visual": "Four stacked layers; a request dot travels down through them and a response dot travels back up."
+    },
+    {
+      "id": 12,
+      "narration": "ഓരോ request-ഉം ആദ്യം helmet, cors, logging എന്നിവയിലൂടെ പോകും. പിന്നെ authenticate, requireRole, validate കഴിഞ്ഞാണ് controller-ൽ എത്തുന്നത്.",
+      "onScreen": "Pipeline from server/src/app.ts: helmet → cors → express.json → cookieParser → pino-http → router → authenticate → requireRole → validate → controller.",
+      "visual": "A request packet moves along a horizontal pipeline, each stage ticking green as it passes."
+    },
+    {
+      "id": 13,
+      "narration": "എല്ലാ errors-ഉം ഒരൊറ്റ errorHandler ആണ് handle ചെയ്യുന്നത്. അതുകൊണ്ട് error response-ന്റെ shape എപ്പോഴും ഒന്നു തന്നെയാണ്.",
+      "onScreen": "Success: { data, meta }. Error: { error: { code: \"VALIDATION_ERROR\", message, details } }. Status codes 400 / 401 / 403 / 404 / 409 / 429.",
+      "visual": "Errors fall from different layers into a single funnel labelled errorHandler."
+    },
+    {
+      "id": 14,
+      "narration": "ആകെ 31 endpoints ഉണ്ട്, എല്ലാം /api-ക്ക് കീഴിൽ ആണ്. Swagger docs /api/docs-ൽ തുറന്നു നോക്കാം.",
+      "onScreen": "Endpoints by tag: Auth 4, Dashboard 1, Students 8, Teachers 6, Courses 6, Enrollments 2, Attendance 2, Grades 2. Swagger UI at /api/docs.",
+      "visual": "Endpoint rows scroll past and group under their tags; the count settles on 31."
+    },
+    {
+      "id": 15,
+      "narration": "Login-ൽ password bcrypt hash-മായി compare ചെയ്യും. ശരിയാണെങ്കിൽ 15 minutes valid ആയ ഒരു JWT access token കിട്ടും.",
+      "onScreen": "POST /api/auth/login { email, password } → { accessToken, user }. Access token: 15 min. Wrong email or wrong password both give the same 401.",
+      "visual": "A password goes through a bcrypt lock icon, and a token card with a 15:00 timer comes out."
+    },
+    {
+      "id": 16,
+      "narration": "Login-ന്റെ കൂടെ 7 days valid ആയ refresh token ഒരു httpOnly cookie ആയി set ചെയ്യും. JavaScript-ന് ആ cookie വായിക്കാൻ പറ്റില്ല.",
+      "onScreen": "Set-Cookie: refreshToken; HttpOnly; SameSite=Lax; Path=/api/auth; 7 days. Login rate limit: 10 attempts per 15 minutes.",
+      "visual": "A cookie drops into the browser jar; a JavaScript hand reaches for it and is blocked."
+    },
+    {
+      "id": 17,
+      "narration": "Access token expire ആയാൽ API 401 തരും. അപ്പോൾ frontend ഒരു തവണ refresh ചെയ്ത് ആ request വീണ്ടും അയക്കും.",
+      "onScreen": "request → 401 → POST /api/auth/refresh → new accessToken → same request retried → 200. Source: client/src/lib/api.ts interceptor.",
+      "visual": "A request bounces off with a 401, a refresh arrow loops around once, and the request goes through."
+    },
+    {
+      "id": 18,
+      "narration": "authenticate middleware token verify ചെയ്ത് user-ന്റെ role എടുക്കും. requireRole ADMIN എന്നത് ASP.NET-ലെ Authorize Roles പോലെ തന്നെയാണ്.",
+      "onScreen": "router.get('/', authenticate, requireRole('ADMIN'), controller.list) next to C#: [Authorize(Roles = \"Admin\")].",
+      "visual": "The Express line and the C# attribute slide together and snap side by side."
+    },
+    {
+      "id": 19,
+      "narration": "Role check മാത്രം പോരാ. ഒരു teacher വേറെ ഒരാളുടെ course തുറന്നാൽ service 403 തിരിച്ചു തരും.",
+      "onScreen": "Sarah Mitchell (CS101, CS201) requests MATH110, taught by David Okafor → 403 FORBIDDEN, \"You do not teach this course\" (assertTeachesCourse).",
+      "visual": "A course door with a different name plate stays shut and stamps 403."
+    },
+    {
+      "id": 20,
+      "narration": "Attendance എടുക്കാൻ teacher ഒരു date select ചെയ്ത് ഓരോ student-നും Present, Late, Absent mark ചെയ്യും.",
+      "onScreen": "Attendance · Introduction to Programming (CS101, 20 students), 11-teacher-attendance.png: date picker, Mark everyone present, Present / Late / Absent per row.",
+      "visual": "Cursor clicks Mark everyone present, then flips one row to Late and one to Absent."
+    },
+    {
+      "id": 21,
+      "narration": "Save ചെയ്യുമ്പോൾ മുഴുവൻ class-ഉം ഒറ്റ PUT request ആയി പോകും. Course-ൽ enroll ചെയ്യാത്ത student ഉണ്ടെങ്കിൽ 400 കിട്ടും.",
+      "onScreen": "PUT /api/courses/:courseId/attendance { date: \"2026-12-11\", records: [{ studentId, status }] } → { saved: 20 }.",
+      "visual": "All rows compress into one request envelope that flies to the server."
+    },
+    {
+      "id": 22,
+      "narration": "Service എല്ലാ rows-ഉം ഒരു Prisma transaction-ൽ upsert ചെയ്യും. ഒരേ date വീണ്ടും save ചെയ്താൽ duplicate ഉണ്ടാകില്ല, പഴയ record update ആകും.",
+      "onScreen": "prisma.$transaction(records.map(r => prisma.attendance.upsert({ where: { enrollmentId_date }, create, update }))).",
+      "visual": "Saving twice: on the second save the existing rows change colour in place instead of new rows appearing."
+    },
+    {
+      "id": 23,
+      "narration": "Attendance percentage എന്നാൽ present-ഉം late-ഉം കൂട്ടി total കൊണ്ട് divide ചെയ്തതാണ്. Late ആയാലും attended ആയിട്ടാണ് count ചെയ്യുന്നത്.",
+      "onScreen": "(PRESENT + LATE) ÷ total × 100, 1 decimal. Aisha Khan, CS101: (17 present + 1 late) ÷ 21 records = 85.7%.",
+      "visual": "Present and Late tiles merge into one bar beside the total, and the percentage counts up."
+    },
+    {
+      "id": 24,
+      "narration": "Seed-ൽ മൂന്ന് assessments ഉണ്ട്: Assignment 1 20-ൽ, Quiz 1 10-ൽ, Midterm 100-ൽ. Score max score-നെക്കാൾ കൂടിയാൽ 400 കിട്ടും.",
+      "onScreen": "Assessment chips: Assignment 1 / 20, Quiz 1 / 10, Midterm / 100. Entering 12 / 10 → 400 VALIDATION_ERROR.",
+      "visual": "The chips drop in; an over-max score shakes and turns red."
+    },
+    {
+      "id": 25,
+      "narration": "Gradebook-ൽ select ചെയ്ത assessment-ന്റെ column മാത്രം editable ആകും. Grades save ചെയ്യുന്നതും attendance പോലെ upsert തന്നെയാണ്.",
+      "onScreen": "Gradebook for CS101 (12-teacher-gradebook.png), the Assignment 1 column highlighted and editable. PUT /api/courses/:courseId/grades { assessment, maxScore, records }.",
+      "visual": "The selected column tints in the accent colour while the other columns dim."
+    },
+    {
+      "id": 26,
+      "narration": "ഓരോ grade-ന്റെയും percentage score-നെ max score കൊണ്ട് divide ചെയ്തതാണ്. Course average-ഉം overall average-ഉം simple averages ആണ്, credits വെച്ച് weight ചെയ്യുന്നില്ല.",
+      "onScreen": "Aisha Khan, CS101: 16/20 = 80.0%, 8/10 = 80.0%, 80.5/100 = 80.5% → course average 80.2%. All 9 assessments in CS101, CS201, BUS120 → overall 80.5% (15-student-grades.png). Not credit-weighted: a decision noted in NOTES.md.",
+      "visual": "Three percentages collapse into a course average, then three course rows pour into one overall number."
+    },
+    {
+      "id": 27,
+      "narration": "Frontend-ൽ ഓരോ feature-നും ഒരു folder ഉണ്ട്, അതിൽ api.ts-ഉം pages-ഉം forms-ഉം. Data TanStack Query വഴിയാണ് വരുന്നത്, save കഴിഞ്ഞാൽ table തനിയെ refresh ആകും.",
+      "onScreen": "client/src/features/: auth, dashboard, students, teachers, courses, attendance, grades, student-portal. Inside students/: api.ts, StudentsPage.tsx, StudentFormDialog.tsx, StudentDetailsDialog.tsx, schema.ts. useMutation → invalidateQueries.",
+      "visual": "Feature folders unfold; a saved row triggers the table above it to refresh with a small toast."
+    },
+    {
+      "id": 28,
+      "narration": "എല്ലാ API calls-ഉം lib/api.ts-ലെ ഒരൊറ്റ Axios instance വഴിയാണ് പോകുന്നത്. Access token memory-യിൽ മാത്രമേ ഉള്ളൂ, localStorage-ൽ വെക്കുന്നില്ല.",
+      "onScreen": "client/src/lib/api.ts: axios.create({ withCredentials: true }); request interceptor adds Authorization: Bearer <token>; response interceptor handles 401.",
+      "visual": "Many component calls funnel into one Axios pipe; the token sits in a memory chip, not a storage box."
+    },
+    {
+      "id": 29,
+      "narration": "ഓരോ role-ന്റെയും pages ProtectedRoute-ന് ഉള്ളിലാണ്, തെറ്റായ role ആണെങ്കിൽ സ്വന്തം home page-ലേക്ക് തിരിച്ചു വിടും. പക്ഷേ ശരിക്കുള്ള security എപ്പോഴും server-ൽ ആണ്.",
+      "onScreen": "App.tsx: ProtectedRoute role=ADMIN / TEACHER / STUDENT wrapping AppShell. Student types /admin/students → redirected to /student.",
+      "visual": "The URL bar types /admin, then snaps back to /student; a shield icon on the server side lights up."
+    },
+    {
+      "id": 30,
+      "narration": "Testing-ൽ ആദ്യത്തെ level Jest-ഉം Supertest-ഉം വെച്ചുള്ള 32 API tests ആണ്. അവ ems_test എന്ന separate database-ൽ ആണ് run ചെയ്യുന്നത്.",
+      "onScreen": "npm test → Tests: 32 passed (auth.test.ts 11, courses.test.ts 21). Database: ems_test.",
+      "visual": "A terminal prints the test list, ending in a green 32 passed."
+    },
+    {
+      "id": 31,
+      "narration": "Playwright വെച്ച് real Chrome-ൽ 16 end-to-end tests ഉണ്ട്, attendance save ചെയ്ത് reload ചെയ്ത് വരെ check ചെയ്യും. Running server-നെതിരെ 35 checks ഉള്ള ഒരു smoke script-ഉം ഉണ്ട്.",
+      "onScreen": "npm run test:e2e → 16 passed (auth 6, admin 4, teacher-student 6). npm run smoke → All 35 checks passed.",
+      "visual": "A browser window clicks through login and attendance on its own, then two green counters appear."
+    },
+    {
+      "id": 32,
+      "narration": "ചുരുക്കത്തിൽ: 7 tables, center-ൽ Enrollment, controller-service layers, JWT-ഉം roles-ഉം, upsert. ഇത്രയും ഓർത്താൽ interview-ൽ ഈ system confident ആയി explain ചെയ്യാം.",
+      "onScreen": "Recap: 7 tables · Enrollment at the centre · routes → controller → service → Prisma · JWT + roles + ownership · upsert for attendance and grades · 32 + 16 + 35 checks.",
+      "visual": "Recap items stack up one by one, then fade to the EMS title card."
+    }
+  ]
+}
